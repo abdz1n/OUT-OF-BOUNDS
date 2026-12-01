@@ -3,7 +3,9 @@
 A maze game about AI search, made for a college AI course. Five search algorithms light up the same labyrinth
 cell by cell, then you collect six embers while shades plan their moves with minimax.
 
-![The hero: a labyrinth after an A* search, the gold path from the lantern to the door](public/share.jpg)
+![The search lab: A* lighting up the labyrinth, its controls on the left](public/share.jpg)
+
+One screen, four tabs: **Search lab**, **Race**, **Shadow hunt** and **How it works** (open a tab directly with `#lab`, `#race`, `#hunt` or `#about`).
 
 ## The problem
 
@@ -58,10 +60,8 @@ src/ai/          the AI, plain JavaScript with no browser code, so it runs in No
   search.js        BFS, DFS, UCS, greedy, A* and weighted A*, plus the frontier at any step
   adversarial.js   the hunt: minimax, alpha-beta with move ordering, expectimax, chase, evaluation
 src/game/draw.js the canvas drawing for the labyrinth, the hunt and the game tree
-src/components/  the React parts: the hero reel, the search lab, the race, the shadow hunt, the captures
+src/components/  the React parts: the search lab, the race, the shadow hunt, the How it works pictures
 test/            node:test checks (npm test)
-public/assets/   the design system's CSS and scripts (tasteskill 2.5.1 kit, loaded as plain files)
-scripts/         make-posters.mjs renders key-art.webp and rays-still.webp from the game's own code
 ```
 
 `npm test` checks, on 40 seeded random labyrinths: every path is valid and its cost is right, A* costs exactly as
@@ -72,13 +72,11 @@ position above minimax.
 ## Built with
 
 - **React 19 and Vite** for the page and its game parts.
-- **GSAP** for every animation in the game: the hero reel's timeline, the pieces gliding between cells, the game
-  tree growing after each move, the race places and the end-of-hunt card. It also drives Lenis.
+- **GSAP** for the animation: switching tabs, the pieces gliding between cells, the game tree growing after each
+  move, the race places and the end-of-hunt card. It also drives Lenis.
 - **Lenis** for smooth scrolling (off under reduced motion).
-- **React Bits** components: LightRays (the light section), ClickSpark (sparks when you click a board) and CountUp
+- **React Bits** components: LightRays (the glow behind the top bar), ClickSpark (sparks when you click a board) and CountUp
   (the alpha-beta counts). React Bits is © David Haz, MIT + Commons Clause; see `src/components/reactbits/LICENSE.md`.
-- **tasteskill 2.5.1** design system: layout, type, buttons, motion and the iris moment on the hunt section. Its
-  checks (layout at five widths, consistency, copy lint, performance) pass on the built page.
 
 ## Suggested team roles
 

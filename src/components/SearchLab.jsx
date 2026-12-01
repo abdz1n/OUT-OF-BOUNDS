@@ -9,7 +9,7 @@ import { searchStore, useSearchMap, useTicker, fmt } from '../ui/store.js';
 
 const TOOLS = [[WALL, 'Wall'], [WATER, 'Water'], [FLOOR, 'Erase']];
 const xy = (i, cols) => `${i % cols}, ${Math.floor(i / cols)}`;
-const PORTRAIT = 560; // under this width the board turns a quarter, so a phone shows it tall and large
+const PORTRAIT = 480; // under this width the board turns a quarter, so a phone shows it tall and large
 
 // cellAt for a board that may be turned: screen (x, y) on the tall board is cell column y, row from the right edge
 function cellOn(el, g, e) {
@@ -108,7 +108,7 @@ export default function SearchLab() {
 
   return (
     <>
-      <div className="lab__panel span-6">
+      <div className="side">
         <div className="lab__card">
           <h3>{a.name}</h3>
           <p>{a.text}</p>
@@ -150,7 +150,7 @@ export default function SearchLab() {
         </div>
       </div>
 
-      <figure className="lab__board span-6 start-7" ref={box}>
+      <figure className="stage" ref={box}>
         <ClickSpark sparkColor={[WORLD.glow, WORLD.ember]} sparkCount={9} sparkRadius={22} sparkSize={9} duration={420}>
           <div className="board">
             <canvas ref={cv} onPointerDown={onDown} onPointerMove={onMove} onPointerUp={onUp} onPointerCancel={onUp} onPointerLeave={() => setHover(-1)}

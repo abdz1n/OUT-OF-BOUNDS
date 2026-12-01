@@ -166,7 +166,7 @@ export default function ShadowHunt() {
 
   return (
     <>
-      <div className="hunt__panel span-6">
+      <div className="side">
         <div className="mind">
           <p className="t-label">Inside Shade A's head · {opts.brain === 'chase' ? BRAINS.chase.name : `${BRAINS[opts.brain].name}, ${opts.depth} ${opts.depth === 1 ? 'ply' : 'plies'}`}</p>
           {m && m.brain === 'minimax' && m.plain > 0 && (
@@ -201,7 +201,7 @@ export default function ShadowHunt() {
 
       </div>
 
-      <figure className="hunt__board span-6 start-7" ref={box}>
+      <figure className="stage" ref={box}>
         <ClickSpark sparkColor={[WORLD.glow, WORLD.ember]} sparkCount={8} sparkRadius={20} sparkSize={8} duration={380}>
           <div className="board">
             <canvas ref={cv} onPointerDown={onBoard} role="img" aria-label={`Shadow hunt, turn ${g.turn}: ${got} of ${g.embers.length} embers collected`} />

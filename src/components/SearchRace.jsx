@@ -56,11 +56,11 @@ export default function SearchRace() {
   return (
     <>
       {r.runs.map((run, k) => (
-        <div className="board board--race span-4" key={run.algo} ref={k === 0 ? box : undefined}>
+        <div className="board board--race" key={run.algo} ref={k === 0 ? box : undefined}>
           <canvas ref={el => { cvs.current[k] = el; }} role="img" aria-label={`${ALGOS[run.algo].name} on the same labyrinth`} />
         </div>
       ))}
-      <div className="race__score span-4">
+      <div className="race__score">
         <table className="mini mini--score">
           <thead><tr><th>Algorithm</th><th>Cells opened</th><th>Path cost</th></tr></thead>
           <tbody>
