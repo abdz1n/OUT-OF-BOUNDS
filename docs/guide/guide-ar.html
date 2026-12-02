@@ -68,6 +68,17 @@ td.f { font-family: "Martian Mono", monospace; font-size: 8.6pt; direction: ltr;
 .cover .toc { display: grid; grid-template-columns: 1fr 1fr; gap: 1.2mm 10mm; margin: 9mm 18mm 0; font-size: 11pt; color: #cfd4e2; }
 .cover .toc b { color: var(--amber); margin-left: 2.5mm; }
 .cover .foot { color: #8a92ad; }
+
+.pwc { display: grid; grid-template-columns: 11mm 1fr; gap: 3mm; align-items: start; }
+.pwc .ic { width: 11mm; height: 11mm; border-radius: 3mm; display: grid; place-items: center; font-size: 15pt; background: var(--night); }
+.lv td:first-child { font-family: "Martian Mono", monospace; font-weight: 700; width: 7mm; }
+.lv .b { font-family: "Martian Mono", monospace; font-size: 8.6pt; direction: ltr; unicode-bidi: isolate; white-space: nowrap; color: var(--blue); }
+.score { display: grid; grid-template-columns: repeat(4, 1fr); gap: 2mm; text-align: center; }
+.score div { border: 1px solid var(--line); border-radius: 2.5mm; padding: 2mm; font-size: 9.5pt; }
+.score b { display: block; font-family: "Martian Mono", monospace; font-size: 12pt; color: var(--amber); }
+.mini2 { display: grid; grid-template-columns: 1fr 1fr; gap: 4mm; }
+.cap { font-size: 9.6pt; line-height: 1.65; }
+.lv td { padding: 1.2mm 0 1.2mm 3mm; font-size: 9.6pt; line-height: 1.55; }
 </style>
 </head>
 <body>
@@ -78,14 +89,15 @@ td.f { font-family: "Martian Mono", monospace; font-size: 8.6pt; direction: ltr;
     <span class="tag">مشروع مادة الذكاء الاصطناعي</span>
     <h1 style="margin-top:4mm">متاهة الفانوس</h1>
     <div class="en1">Lantern Labyrinth</div>
-    <p class="sub">لعبة متاهة بتورّيك بعينك إزاي الكمبيوتر "بيفكّر": إزاي بيدوّر على طريق للخروج، وإزاي بيلعب ضدك ويتوقّع خطوتك الجاية. الدليل ده لأي حد في التيم، حتى لو أول مرة يسمع عن الموضوع.</p>
+    <p class="sub">لعبة متاهة بتلعب فيها <b>ضد ذكاء اصطناعي</b>: أشباح بتفكّر قبل ما تتحرك، وخوارزميات بحث بتتسابق معاك على أرخص طريق. الدليل ده لأي حد في التيم، حتى لو أول مرة يسمع عن الموضوع.</p>
   </div>
-  <div class="art"><img src="lab.jpg" alt=""></div>
+  <div class="art"><img src="play.jpg" alt=""></div>
   <div class="toc">
-    <div><b>1</b>الفكرة في دقيقة</div><div><b>5</b>إزاي تستخدم البرنامج</div>
-    <div><b>2</b>كلمات لازم تعرفها</div><div><b>6</b>لعبة الظلال على الشاشة</div>
-    <div><b>3</b>خوارزميات البحث الخمسة</div><div><b>7</b>الكود والملفات على GitHub</div>
-    <div><b>4</b>إزاي الكمبيوتر يلعب ضدك</div><div><b>8</b>التشغيل وتقسيم الشغل</div>
+    <div><b>1</b>الفكرة في دقيقة</div><div><b>6</b>المستويات والقدرات الخاصة</div>
+    <div><b>2</b>كلمات لازم تعرفها</div><div><b>7</b>لعبة Pathfinder</div>
+    <div><b>3</b>خوارزميات البحث الخمسة</div><div><b>8</b>المعامل: شوف الخوارزميات بتفكّر</div>
+    <div><b>4</b>إزاي الكمبيوتر يلعب ضدك</div><div><b>9</b>الكود والملفات على GitHub</div>
+    <div><b>5</b>إزاي تلعب Lantern Run</div><div><b>10</b>التشغيل وتقسيم الشغل</div>
   </div>
   <div class="foot"><span>دليل المشروع</span><span style="direction:ltr">github.com/abdz1n/OUT-OF-BOUNDS</span></div>
 </section>
@@ -93,40 +105,42 @@ td.f { font-family: "Martian Mono", monospace; font-size: 8.6pt; direction: ltr;
 <!-- 2 · الفكرة -->
 <section class="page">
   <h2><span class="n">1</span>الفكرة في دقيقة</h2>
-  <p class="lead">تخيّل متاهة، وإنت ماسك فانوس 🏮 وعايز توصل للباب. الأرض العادية الخطوة فيها بـ <b>1</b>، والمية الخطوة فيها بـ <b>5</b> (يعني المشي فيها "أغلى" وأتعب).</p>
+  <p class="lead">تخيّل متاهة، وإنت ماسك فانوس 🏮. الأرض العادية الخطوة فيها بـ <b>1</b>، والمية الخطوة فيها بـ <b>5</b> (يعني المشي فيها "أغلى"). المشروع لعبتين، وفي كل لعبة إنت بتواجه نوع مختلف من الذكاء الاصطناعي.</p>
 
   <div class="row c2">
-    <div class="box amber">
-      <span class="tag">السؤال الأول</span>
-      <h3 style="margin-top:2mm">إزاي الكمبيوتر يلاقي طريق للباب؟</h3>
-      <p>ومش أي طريق: أرخص طريق، وبأقل مجهود ممكن.</p>
-      <p style="margin-top:2mm">الإجابة: <b>خوارزميات البحث</b> (Search). في البرنامج: تاب <b>Search lab</b> وتاب <b>Race</b>.</p>
-    </div>
     <div class="box blue">
-      <span class="tag" style="background:var(--blue);color:#fff">السؤال التاني</span>
-      <h3 style="margin-top:2mm">إزاي الكمبيوتر يلعب ضدك؟</h3>
-      <p>"أشباح" (Shades) بتطاردك وإنت بتجمع 6 جمرات، وكل شبح بيفكّر قبل ما يتحرك.</p>
-      <p style="margin-top:2mm">الإجابة: <b>البحث التنافسي</b> (Minimax). في البرنامج: تاب <b>Shadow hunt</b>.</p>
+      <span class="tag" style="background:var(--blue);color:#fff">اللعبة الأساسية</span>
+      <h3 style="margin-top:2mm">Lantern Run: اهرب من الأشباح</h3>
+      <p>اجمع كل الجمرات، وبعدها الباب يفتح فتهرب منه. فيه <b>8 مستويات</b>، وفي كل مستوى الأشباح بتفكّر بطريقة أذكى من اللي قبلها.</p>
+      <p style="margin-top:2mm">الذكاء هنا: <b>البحث التنافسي</b> <span class="en">Minimax</span>، يعني الكمبيوتر بيلعب ضدك ويتوقّع حركتك.</p>
+    </div>
+    <div class="box amber">
+      <span class="tag">اللعبة التانية</span>
+      <h3 style="margin-top:2mm">Pathfinder: اسبق الخوارزميات</h3>
+      <p>ارسم بإيدك أرخص طريق من الفانوس للباب، وبعدها شوف 5 خوارزميات بحث عملت إيه على نفس المتاهة. كسبتهم ولا لأ؟</p>
+      <p style="margin-top:2mm">الذكاء هنا: <b>خوارزميات البحث</b> <span class="en">BFS · A*</span>، يعني الكمبيوتر بيدوّر على طريق.</p>
     </div>
   </div>
 
   <div class="box dark">
     <h3 style="color:#ffd38a">طب فين "الذكاء" هنا؟</h3>
-    <p>الذكاء الاصطناعي هنا مش سحر. الكمبيوتر <b>بيجرّب احتمالات كتير بطريقة منظّمة</b>، ويختار أحسن واحد. كل الخوارزميات اللي في المشروع هي طرق مختلفة للتجريب المنظّم ده:</p>
+    <p>الذكاء الاصطناعي هنا مش سحر. الكمبيوتر <b>بيجرّب احتمالات كتير بطريقة منظّمة</b>، ويختار أحسن واحد:</p>
     <ul style="margin-top:2mm">
       <li>في المتاهة: يجرّب خانات لحد ما يلاقي الباب.</li>
-      <li>في اللعبة: يجرّب حركات وردود (لو أنا عملت كده، هو هيعمل إيه؟) ويختار الأحسن.</li>
+      <li>في المطاردة: يجرّب حركات وردود (لو أنا عملت كده، هو هيعمل إيه؟) ويختار الأحسن.</li>
     </ul>
+    <p style="margin-top:2mm">وكمان القدرات الخاصة في اللعبة نفسها ذكاء اصطناعي: <b>البوصلة</b> هي خوارزمية <span class="en" style="background:#262b3b">A*</span>، و<b>الشعلة</b> بتورّيك خطة الشبح من جوه دماغه.</p>
   </div>
 
-  <h3>المشروع ده بيورّيك الحاجات دي بالشكل:</h3>
+  <h3>كل فكرة من المنهج بتلاقيها فين:</h3>
   <table>
     <tr><th style="width:34%">الفكرة من المنهج</th><th>بتشوفها فين</th></tr>
-    <tr><td>البحث من غير معلومات <span class="en">BFS · DFS</span></td><td>الخانات بتنوّر بالترتيب اللي الخوارزمية دخلتها بيه</td></tr>
-    <tr><td>البحث بأقل تكلفة <span class="en">UCS</span></td><td>النور بيلف حوالين المية عشان غالية</td></tr>
-    <tr><td>البحث بالتخمين <span class="en">Greedy · A*</span></td><td>النور بيروح ناحية الباب على طول</td></tr>
-    <tr><td>شجرة اللعبة <span class="en">Minimax</span></td><td>رسمة الشجرة جوه "دماغ الشبح" بعد كل حركة</td></tr>
-    <tr><td>التقليم <span class="en">Alpha-beta</span></td><td>عدّاد بيقولك وفّر كام احتمال، والفروع المتقطّعة في الشجرة</td></tr>
+    <tr><td>البحث من غير معلومات <span class="en">BFS · DFS</span></td><td>أول شبح في اللعبة بيطاردك بـ BFS · لعبة Pathfinder · معمل البحث</td></tr>
+    <tr><td>البحث بأقل تكلفة <span class="en">UCS</span></td><td>Pathfinder: مين لقى أرخص طريق ✓ · النور بيلف حوالين المية</td></tr>
+    <tr><td>البحث بالتخمين <span class="en">Greedy · A*</span></td><td>البوصلة في Lantern Run · Pathfinder · معمل البحث</td></tr>
+    <tr><td>شجرة اللعبة <span class="en">Minimax</span></td><td>أشباح المستويات 3 لـ 8 · الشعلة بتورّيك خطتهم · Shade lab</td></tr>
+    <tr><td>التقليم <span class="en">Alpha-beta</span></td><td>سطر "دماغ الشبح" بيقول حسب كام احتمال بدل كام</td></tr>
+    <tr><td>الصدفة <span class="en">Expectimax</span></td><td>المستوى 2: شبح بيفترض إنك بتتحرك عشوائي</td></tr>
   </table>
   <div class="foot"><span>متاهة الفانوس · دليل المشروع</span><span>2</span></div>
 </section>
@@ -200,7 +214,7 @@ td.f { font-family: "Martian Mono", monospace; font-size: 8.6pt; direction: ltr;
 <!-- 5 · الخصم -->
 <section class="page">
   <h2><span class="n">4</span>إزاي الكمبيوتر يلعب ضدك</h2>
-  <p class="lead">في لعبة الظلال إنت بتجمع 6 جمرات، وفيه شبح أو اتنين بيطاردوك. لو شبح وصل لخانتك، خسرت. السؤال: الشبح بيختار حركته إزاي؟</p>
+  <p class="lead">في لعبة <b>Lantern Run</b> إنت بتجمع جمرات وتهرب من الباب، وفيه "أشباح" بتطاردك. لو شبح وصل لخانتك، خسرت فانوس (حياة). السؤال: الشبح بيختار حركته إزاي؟</p>
 
   <div class="box blue">
     <h3>الفكرة: زي لاعب الشطرنج</h3>
@@ -248,99 +262,161 @@ td.f { font-family: "Martian Mono", monospace; font-size: 8.6pt; direction: ltr;
   <div class="foot"><span>متاهة الفانوس · دليل المشروع</span><span>5</span></div>
 </section>
 
-<!-- 6 · استخدام -->
+
+<!-- 6 · Lantern Run -->
 <section class="page">
-  <h2><span class="n">5</span>إزاي تستخدم البرنامج</h2>
-  <p class="lead">البرنامج شاشة واحدة فوقها 4 تابات: <b>Search lab</b> (معمل البحث) · <b>Race</b> (السباق) · <b>Shadow hunt</b> (لعبة الظلال) · <b>How it works</b> (شرح الأفكار). الأزرار على الشمال والمتاهة على اليمين.</p>
-  <h3>معمل البحث: شوف خوارزمية واحدة وهي بتفكّر</h3>
+  <h2><span class="n">5</span>إزاي تلعب Lantern Run</h2>
+  <p class="lead">ده أول تاب في البرنامج. <b>الهدف:</b> اجمع كل الجمرات ◆، الباب يفتح، اهرب منه قبل ما شبح يمسكك. اللعبة بالدور: إنت تتحرك خطوة، وبعدها كل شبح يفكّر ويتحرك خطوة.</p>
   <div class="shot">
-    <img src="lab.jpg" alt="">
-    <span class="pin" style="left:1.3%;top:18.3%">1</span><span class="pin" style="left:1.3%;top:36.7%">2</span><span class="pin" style="left:1.3%;top:42.5%">3</span><span class="pin" style="left:1.3%;top:49.9%">4</span><span class="pin" style="left:1.3%;top:56%">5</span><span class="pin" style="left:1.3%;top:65%">6</span><span class="pin" style="left:31%;top:20%">7</span><span class="pin" style="left:29.4%;top:86.8%">8</span><span class="pin" style="left:44.6%;top:86.8%">9</span>
+    <img src="play.jpg" alt="">
+    <span class="pin" style="left:1.3%;top:20%">1</span><span class="pin" style="left:1.3%;top:31%">2</span><span class="pin" style="left:1.3%;top:42%">3</span><span class="pin" style="left:1.3%;top:51%">4</span><span class="pin" style="left:1.3%;top:70%">5</span><span class="pin" style="left:1.3%;top:88%">6</span>
+    <span class="pin" style="left:53.5%;top:31%">7</span><span class="pin" style="left:38.5%;top:47%">8</span><span class="pin" style="left:73.5%;top:29.5%">9</span><span class="pin" style="left:73%;top:64%">10</span><span class="pin" style="left:62.8%;top:68%">11</span><span class="pin" style="left:37.3%;top:84%">12</span><span class="pin" style="left:28.5%;top:97%">13</span>
   </div>
   <div class="legend">
-    <div><span class="k">1</span><span>شرح الخوارزمية اللي اخترتها.</span></div>
-    <div><span class="k">6</span><span>النتيجة: فتحت كام خانة، طول الطريق وتكلفته، وهل هو أرخص طريق.</span></div>
-    <div><span class="k">2</span><span>اختار الخوارزمية: BFS أو DFS أو UCS أو Greedy أو A*. البحث بيبدأ على طول.</span></div>
-    <div><span class="k">7</span><span>المتاهة: المنوّر = خانات اتفتحت، النقط = قائمة الانتظار، الخط الدهبي = الطريق. حط الماوس على خانة تشوف g و h.</span></div>
-    <div><span class="k">3</span><span>لـ A* بس: وزن التخمين w. لو 1 = أرخص طريق مضمون، أكبر = أسرع بس ممكن أغلى.</span></div>
-    <div><span class="k">8</span><span>ارسم حيطان (Wall) أو مية (Water) أو امسح (Erase) بالسحب على المتاهة. وتقدر تسحب الفانوس أو الباب.</span></div>
-    <div><span class="k">4</span><span>ابدأ من الأول، وقّف، أو امشي خانة خانة (Step). ممتاز وإنت بتشرح.</span></div>
-    <div><span class="k">9</span><span>متاهة جديدة عشوائية، أو قاعة فاضية ترسم فيها بنفسك.</span></div>
-    <div><span class="k">5</span><span>سرعة الحركة.</span></div>
-    <div><span style="color:var(--muted)">وإنت واقف، البرنامج بيعرض أول الخانات في قائمة الانتظار بالترتيب اللي هتتفتح بيه.</span></div>
+    <div><span class="k">1</span><span>النقط بتاعتك، والفوانيس = حياتك (3). لو شبح مسكك تخسر واحد وتعيد المستوى.</span></div>
+    <div><span class="k">7</span><span>ده إنت. اتحرك بالأسهم أو WASD، و Space تستنى دور، أو دوس على خانة جنبك.</span></div>
+    <div><span class="k">2</span><span>المستوى وطريقة تفكير الأشباح فيه (مثلًا: Minimax بيبص 3 خطوات لقدّام).</span></div>
+    <div><span class="k">8</span><span>طريق البوصلة: A* بتورّيك أرخص طريق لأقرب جمرة، وبتبعد عن الأشباح.</span></div>
+    <div><span class="k">3</span><span>"دماغ الشبح": حسب كام احتمال (وكام كان هيحسب من غير تقليم)، ومتوقّع إنك تروح فين.</span></div>
+    <div><span class="k">9</span><span>شبح، والنقط اللي جنبه = خطته (بتظهر لما تولّع الشعلة).</span></div>
+    <div><span class="k">4</span><span>القدرات الخاصة اللي لقيتها، وزرار كل واحدة 1 و 2 و 3. شرحها في الصفحة الجاية.</span></div>
+    <div><span class="k">10</span><span>جمرة. لما تعدّي عليها بتتجمع (+100).</span></div>
+    <div><span class="k">5</span><span>سجل الأحداث: لقيت إيه، والبوصلة حسبت إيه.</span></div>
+    <div><span class="k">11</span><span>قدرة خاصة مرمية على الأرض. عدّي عليها عشان تاخدها.</span></div>
+    <div><span class="k">6</span><span>خريطة المستويات والنجوم. المستوى الجاي بيفتح لما تكسب اللي قبله.</span></div>
+    <div><span class="k">12</span><span>الباب. مقفول لحد ما تجمع كل الجمرات، وبعدها بينوّر.</span></div>
+    <div></div>
+    <div><span class="k">13</span><span>الجمرات اللي جمعتها، والدور الحالي من الـ par (عدد أدوار الهدف).</span></div>
   </div>
-  <div class="box amber"><b>جرّب:</b> شغّل UCS وبعدها A* على نفس المتاهة وقارن رقم "Opened". بعد كده ارسم مية على الطريق القصير، وشوف BFS بتمشي فيها و UCS و A* بيلفّوا حواليها.</div>
+  <div class="box blue"><b>إحساس الخطر:</b> لما شبح يقرّب منك (خطوتين أو أقل) أطراف الشاشة بتبرد وتنبض بالأزرق وفيه صوت تحذير. اهرب أو استخدم قدرة.</div>
   <div class="foot"><span>متاهة الفانوس · دليل المشروع</span><span>6</span></div>
 </section>
 
-<!-- 7 · الظلال + السباق -->
+<!-- 7 · المستويات والقدرات -->
 <section class="page">
-  <h2><span class="n">6</span>لعبة الظلال والسباق على الشاشة</h2>
-  <div class="shot">
-    <img src="hunt.jpg" alt="">
-    <span class="pin" style="left:1.3%;top:20.5%">1</span><span class="pin" style="left:1.3%;top:42%">2</span><span class="pin" style="left:1.3%;top:59.4%">3</span><span class="pin" style="left:1.3%;top:68%">4</span><span class="pin" style="left:1.3%;top:77.5%">5</span><span class="pin" style="left:36%;top:30%">6</span><span class="pin" style="left:88%;top:76%">7</span><span class="pin" style="left:29.2%;top:93.6%">8</span>
+  <h2><span class="n">6</span>المستويات والقدرات الخاصة</h2>
+  <p class="lead">كل مستوى بيعلّمك خوارزمية جديدة لأنك بتلعب ضدها. قبل كل مستوى بيظهر كارت يشرح الشبح بيفكّر إزاي. كل المستويات <b>متجرّبة إنها ينفع تتكسب</b> (فيه اختبار أوتوماتيك بيلعبها ويكسبها).</p>
+  <table class="lv">
+    <tr><th></th><th style="width:20%">المستوى</th><th style="width:22%">العقل · بيبص كام خطوة</th><th style="width:9%">أشباح</th><th>يعني إيه ببساطة</th></tr>
+    <tr><td>1</td><td>First Light</td><td><span class="b">Chase</span></td><td>1</td><td>بيمشي خطوة على أقصر طريق ليك (BFS). مفيش تفكير لقدّام، فلفّه حوالين حيطة.</td></tr>
+    <tr><td>2</td><td>The Gambler</td><td><span class="b">Expectimax 3</span></td><td>1</td><td>بيبص 3 خطوات بس فاكرك بتتحرك عشوائي، فبيلعب على المتوسط.</td></tr>
+    <tr><td>3</td><td>The Thinker</td><td><span class="b">Minimax 4</span></td><td>1</td><td>فاكرك هتلعب أحسن لعبة، فبيختار الحركة اللي توحّشلك وضعك.</td></tr>
+    <tr><td>4</td><td>Twin Hunters</td><td><span class="b">Chase</span></td><td>2</td><td>اتنين بيجروا عليك، وغالبًا بيقعوا في نفس الممر.</td></tr>
+    <tr><td>5</td><td>Pack Tactics</td><td><span class="b">Minimax 3</span></td><td>2</td><td>بيخططوا مع بعض، ودرجتهم بتكافئ إنهم يتفرّقوا ويقفلوا عليك.</td></tr>
+    <tr><td>6</td><td>Pruned Minds</td><td><span class="b">Minimax 5</span></td><td>2</td><td>التقليم Alpha-beta وفّرلهم وقت، فبقوا يبصّوا 5 خطوات.</td></tr>
+    <tr><td>7</td><td>Three Shades</td><td><span class="b">Minimax 4</span></td><td>3</td><td>الشجرة فيها 4 لاعيبة: إنت وبعدين كل شبح.</td></tr>
+    <tr><td>8</td><td>The Warden</td><td><span class="b">Minimax 6</span></td><td>2</td><td>الزعيم: 6 خطوات مع تقليم وترتيب أحسن الحركات الأول.</td></tr>
+  </table>
+
+  <h3>القدرات الخاصة: كل واحدة فيها ذكاء اصطناعي</h3>
+  <div class="row c3">
+    <div class="box pwc"><div class="ic" style="color:#ffd166">🧭</div><div><b>البوصلة · زرار 1</b><p class="cap">بتشغّل <b>A*</b> وتورّيك أرخص طريق لأقرب جمرة أو للباب. الخانات اللي جنب الشبح "خطر" بتكلفة 5، فالطريق بيلف حواليها. بتفضل 6 أدوار.</p></div></div>
+    <div class="box pwc"><div class="ic" style="color:#ff7a59">✺</div><div><b>الشعلة · زرار 2</b><p class="cap">4 أدوار بتشوف <b>خطة الشبح من شجرة الـ Minimax</b>: الأزرق = هيروح فين، والبرتقاني = متوقّعك تروح فين. اعمل عكسه!</p></div></div>
+    <div class="box pwc"><div class="ic" style="color:#7cc4ee">❄</div><div><b>التلج · زرار 3</b><p class="cap">الأشباح بتتجمّد 3 أدوار. استغلهم تجمع جمرة أو تهرب من زنقة.</p></div></div>
   </div>
-  <div class="legend">
-    <div><span class="k">1</span><span>"دماغ الشبح": حسب كام احتمال، ووفّر قد إيه بالتقليم، ومتوقّع إنك تعمل إيه.</span></div>
-    <div><span class="k">5</span><span>ترتيب أحسن الحركات الأول (تقليم أكتر)، Autopilot (الكمبيوتر يلعب بدالك)، تلميح، لعبة جديدة.</span></div>
-    <div><span class="k">2</span><span>شجرة اللعبة: ▼ الشبح، ▲ إنت، المتقطّع = اتقلّم، الخط المنوّر = الحركة اللي اختارها.</span></div>
-    <div><span class="k">6</span><span>ده إنت (الفانوس). اتحرك بالأسهم أو WASD، و Space تستنى دور، أو دوس على خانة جنبك.</span></div>
-    <div><span class="k">3</span><span>عدد الأشباح (1 أو 2) وطريقة تفكيرهم: Minimax أو Expectimax أو Chase.</span></div>
-    <div><span class="k">7</span><span>شبح، والنقط اللي جنبه هي الخطة اللي متوقّعها.</span></div>
-    <div><span class="k">4</span><span>بيبص كام خطوة لقدّام (1 لـ 8). أكتر = أذكى وأبطأ.</span></div>
-    <div><span class="k">8</span><span>الجمرات اللي جمعتها، رقم الدور، ودور مين.</span></div>
+
+  <h3>النقط والنجوم</h3>
+  <div class="score">
+    <div><b>+100</b>لكل جمرة</div><div><b>+300</b>لما تهرب</div><div><b>+15</b>لكل دور أقل من الـ par</div><div><b>+50</b>لكل قدرة ما استخدمتهاش</div>
   </div>
-  <div class="row" style="grid-template-columns: 1.1fr 1fr; align-items:center">
-    <div class="shot"><img src="race.jpg" alt=""></div>
-    <div>
-      <h3>تاب السباق (Race)</h3>
-      <p style="font-size:10pt">الخمس خوارزميات بيشتغلوا مع بعض على نفس المتاهة. كل لوحة مكتوب فيها فتحت كام خانة وجت رقم كام، والجدول بيحط ✓ جنب اللي لقت أرخص طريق. زرار <b>Race again</b> يعيد السباق.</p>
-      <h3 style="margin-top:3mm">تاب الشرح (How it works)</h3>
-      <p style="font-size:10pt">كروت بتشرح الأفكار بصور من اللعبة نفسها. ينفع تستخدمه كسلايد وإنت بتشرح.</p>
-    </div>
-  </div>
+  <p style="font-size:9.8pt"><b>3 نجوم:</b> ★ كسبت المستوى · ★ من غير ما تخسر فانوس · ★ في عدد أدوار أقل من الـ par. لو خسرت الـ 3 فوانيس الجولة بتخلص، وأحسن نتيجة بتتحفظ.</p>
   <div class="foot"><span>متاهة الفانوس · دليل المشروع</span><span>7</span></div>
 </section>
 
-<!-- 8 · الكود -->
+<!-- 8 · Pathfinder -->
 <section class="page">
-  <h2><span class="n">7</span>الكود والملفات على GitHub</h2>
-  <p class="lead">المشروع موجود على <span class="en">github.com/abdz1n/OUT-OF-BOUNDS</span>. الكود متقسّم لطبقات: <b>"العقل"</b> لوحده، <b>"الرسم"</b> لوحده، و<b>"الشاشة"</b> بتربطهم ببعض. كده كل واحد في التيم يقدر يشتغل في جزء من غير ما يبوّظ التاني.</p>
-
-  <div class="flow" style="direction:rtl">
-    <div class="st" style="background:var(--amber-soft);border-color:var(--amber)"><b>🧠 العقل</b><span class="en">src/ai/</span><br>الخوارزميات بس، من غير أي شاشة</div><div class="ar">←</div>
-    <div class="st"><b>🎨 الرسم</b><span class="en">src/game/draw.js</span><br>يرسم المتاهة والشجرة</div><div class="ar">←</div>
-    <div class="st" style="background:var(--blue-soft);border-color:var(--blue)"><b>🖥️ الشاشة</b><span class="en">src/components/</span><br>الأزرار والتابات (React)</div>
+  <h2><span class="n">7</span>لعبة Pathfinder: إنت ضد خوارزميات البحث</h2>
+  <p class="lead">اسحب بالماوس من الفانوس للباب (أو امشي بالأسهم). <b>الأرض بـ 1 والمية بـ 5.</b> لما توصل للباب، البرنامج بيشغّل الخمس خوارزميات على نفس المتاهة ويقارنك بيهم. 5 جولات، كل جولة المتاهة أكبر.</p>
+  <div class="shot">
+    <img src="path.jpg" alt="">
+    <span class="pin" style="left:1.3%;top:29%">1</span><span class="pin" style="left:1.3%;top:46%">2</span><span class="pin" style="left:1.3%;top:57%">3</span><span class="pin" style="left:1.3%;top:78%">4</span><span class="pin" style="left:29.3%;top:20.5%">5</span><span class="pin" style="left:33.5%;top:31%">6</span><span class="pin" style="left:84.2%;top:57%">7</span><span class="pin" style="left:56.6%;top:57%">8</span><span class="pin" style="left:45.6%;top:66%">9</span><span class="pin" style="left:28.6%;top:94%">10</span>
   </div>
-
-  <table>
-    <tr><th style="width:36%">الملف</th><th>فيه إيه</th></tr>
-    <tr><td class="f">src/ai/search.js</td><td>الخمس خوارزميات بحث. الدالة <span class="en">runSearch</span> بتعمل البحث كله مرة واحدة وتسجّل كل خانة اتفتحت امتى، والشاشة بتعيد عرضه كأنه بيحصل قدامك.</td></tr>
-    <tr><td class="f">src/ai/adversarial.js</td><td>لعبة الظلال: <span class="en">Minimax</span> و <span class="en">Alpha-beta</span> و <span class="en">Expectimax</span> ودالة التقييم <span class="en">evaluate</span>.</td></tr>
-    <tr><td class="f">src/ai/grid.js</td><td>بيعمل المتاهة: الحيطان والأوض والمية. نفس الرقم (زي 28) يدّي نفس المتاهة دايمًا.</td></tr>
-    <tr><td class="f">src/game/draw.js</td><td>الرسم على الشاشة: النور، الطريق الدهبي، الأشباح، شجرة اللعبة.</td></tr>
-    <tr><td class="f">src/components/</td><td>كل تاب ليه ملف: <span class="en">SearchLab</span> · <span class="en">SearchRace</span> · <span class="en">ShadowHunt</span> · <span class="en">Capture</span>.</td></tr>
-    <tr><td class="f">src/main.jsx · index.html</td><td>بداية البرنامج: التابات وشكل الشاشة.</td></tr>
-    <tr><td class="f">src/styles/app.css</td><td>الألوان والشكل.</td></tr>
-    <tr><td class="f">test/</td><td>اختبارات أوتوماتيك بتتأكد إن الخوارزميات صح (مثلًا إن A* دايمًا بتلاقي نفس تكلفة UCS، وإن Alpha-beta بتختار نفس حركة Minimax).</td></tr>
-    <tr><td class="f">docs/</td><td>الدليل ده (عربي وإنجليزي).</td></tr>
-  </table>
-
-  <div class="box"><h3>دور واحد في لعبة الظلال بيمشي كده:</h3>
-    <div class="flow" style="font-size:9.5pt">
-      <div class="st"><b>إنت تتحرك</b></div><div class="ar">←</div>
-      <div class="st"><b>الشبح A يفكّر</b>يبني الشجرة</div><div class="ar">←</div>
-      <div class="st"><b>الشبح B يفكّر</b></div><div class="ar">←</div>
-      <div class="st"><b>الحركة تترسم</b>بأنيميشن</div><div class="ar">←</div>
-      <div class="st"><b>كسبت؟ اتمسكت؟</b>ولا نكمّل</div>
-    </div>
+  <div class="legend">
+    <div><span class="k">1</span><span>طريقة اللعب. ترجع بالسحب على طريقك أو زرار Backspace.</span></div>
+    <div><span class="k">6</span><span>الفانوس: من هنا بتبدأ ترسم.</span></div>
+    <div><span class="k">2</span><span>تكلفة طريقك لحد دلوقتي وعدد الخطوات.</span></div>
+    <div><span class="k">7</span><span>طريقك إنت (أزرق).</span></div>
+    <div><span class="k">3</span><span>الجدول: تكلفتك جنب تكلفة كل خوارزمية وفتحت كام خانة. ✓ = لقت أرخص طريق.</span></div>
+    <div><span class="k">8</span><span>طريق الخوارزمية اللي مختارها (دهبي)، وقبله بتشوفها وهي بتفتح الخانات.</span></div>
+    <div><span class="k">4</span><span>دوس على أي خوارزمية تعيد عرض بحثها على المتاهة، وتحت منها شرحها.</span></div>
+    <div><span class="k">9</span><span>المية: غالية (5). أرخص طريق ساعات يلف حواليها حتى لو أطول.</span></div>
+    <div><span class="k">5</span><span>نتيجتك: النجوم، تكلفتك وأرخص تكلفة ممكنة، وكسبت مين.</span></div>
+    <div><span class="k">10</span><span>دليل الألوان.</span></div>
+  </div>
+  <div class="row c2">
+    <div class="box amber"><b>النجوم:</b> ★★★ لو طريقك بنفس تكلفة A* (أرخص طريق) · ★★ لو أغلى بـ 20% أو أقل · ★ غير كده. النقط = 500 × (أرخص تكلفة ÷ تكلفتك)، و +250 لو جبت أرخص طريق.</div>
+    <div class="box blue"><b>اللي هتتعلمه:</b> في الصورة الطريق المرسوم زي BFS (أقل خطوات) بس دفع 22 لأنه عدّى في المية. A* لفّت حواليها ودفعت 18، وفتحت 19 خانة بس. ده بالظبط الفرق بين "أقصر" و"أرخص".</div>
   </div>
   <div class="foot"><span>متاهة الفانوس · دليل المشروع</span><span>8</span></div>
 </section>
 
-<!-- 9 · التشغيل -->
+<!-- 9 · المعامل -->
 <section class="page">
-  <h2><span class="n">8</span>التشغيل وتقسيم الشغل</h2>
+  <h2><span class="n">8</span>المعامل: شوف الخوارزميات وهي بتفكّر</h2>
+  <p class="lead">بعد اللعبتين فيه 4 تابات للشرح. دي اللي تستخدمها وإنت بتشرح للدكتور، لأنها بتورّي كل خطوة جوه الخوارزمية.</p>
+  <div class="mini2">
+    <div><div class="shot"><img src="lab.jpg" alt=""></div>
+      <h3 style="margin-top:2.5mm">Search lab · معمل البحث</h3>
+      <p class="cap">اختار خوارزمية والبحث يبدأ: المنوّر = خانات اتفتحت، النقط = قائمة الانتظار، الحلقة = الخانة الجاية. تقدر توقّف وتمشي خانة خانة (Step)، وتشوف قائمة الانتظار بأرقام g و h و f، وترسم حيطان أو مية بنفسك. لـ A* فيه "وزن التخمين" w.</p></div>
+    <div><div class="shot"><img src="race.jpg" alt=""></div>
+      <h3 style="margin-top:2.5mm">Race · السباق</h3>
+      <p class="cap">الخمسة مع بعض على نفس المتاهة. كل لوحة مكتوب عليها فتحت كام خانة وجت رقم كام، والجدول بيحط ✓ جنب اللي لقت أرخص طريق.</p></div>
+  </div>
+  <div class="row" style="grid-template-columns: 1.25fr 1fr; align-items:start">
+    <div class="shot">
+      <img src="hunt.jpg" alt="">
+      <span class="pin" style="left:1.3%;top:19%">1</span><span class="pin" style="left:1.3%;top:40%">2</span><span class="pin" style="left:1.3%;top:57%">3</span><span class="pin" style="left:1.3%;top:67%">4</span><span class="pin" style="left:1.3%;top:75.5%">5</span><span class="pin" style="left:93.5%;top:79%">6</span>
+    </div>
+    <div>
+      <h3>Shade lab · معمل الأشباح</h3>
+      <p class="cap">نفس مطاردة Lantern Run بس إنت اللي بتتحكم في عقل الأشباح:</p>
+      <p class="cap"><span class="k">1</span> حسب كام احتمال ووفّر قد إيه بالتقليم. <span class="k">2</span> شجرة اللعبة: ▼ الشبح، ▲ إنت، المتقطّع = اتقلّم. <span class="k">3</span> عدد الأشباح وطريقة تفكيرهم. <span class="k">4</span> بيبص كام خطوة (1 لـ 8). <span class="k">5</span> ترتيب أحسن الحركات الأول، Autopilot، وتلميح. <span class="k">6</span> شبح وخطته.</p>
+      <h3 style="margin-top:2mm">How it works · الشرح</h3>
+      <p class="cap">كروت فيها صور متحركة لكل فكرة. ينفع كسلايدز.</p>
+    </div>
+  </div>
+  <div class="row c2">
+    <div class="box amber"><b>جرّب في معمل البحث:</b> شغّل UCS وبعدها A* على نفس المتاهة وقارن رقم "Opened". بعد كده ارسم مية على الطريق القصير، وشوف BFS بتمشي فيها و UCS و A* بيلفّوا حواليها.</div>
+    <div class="box blue"><b>جرّب في معمل الأشباح:</b> زوّد الـ Look-ahead من 2 لـ 8 وبص على رقم "% skipped": كل ما الشجرة تكبر، التقليم بيوفّر أكتر. وشغّل Autopilot يلعب لوحده.</div>
+  </div>
+  <div class="foot"><span>متاهة الفانوس · دليل المشروع</span><span>9</span></div>
+</section>
+
+<!-- 10 · الكود -->
+<section class="page">
+  <h2><span class="n">9</span>الكود والملفات على GitHub</h2>
+  <p class="lead">المشروع موجود على <span class="en">github.com/abdz1n/OUT-OF-BOUNDS</span>. الكود متقسّم لطبقات: <b>"العقل"</b> لوحده، <b>"الرسم"</b> لوحده، و<b>"الشاشة"</b> بتربطهم. كده كل واحد في التيم يشتغل في جزء من غير ما يبوّظ التاني.</p>
+  <div class="flow" style="direction:rtl">
+    <div class="st" style="background:var(--amber-soft);border-color:var(--amber)"><b>🧠 العقل</b><span class="en">src/ai/</span><br>الخوارزميات وقواعد اللعبة، من غير أي شاشة</div><div class="ar">←</div>
+    <div class="st"><b>🎨 الرسم والصوت</b><span class="en">src/game/ · src/ui/</span><br>يرسم المتاهة ويعمل الأصوات</div><div class="ar">←</div>
+    <div class="st" style="background:var(--blue-soft);border-color:var(--blue)"><b>🖥️ الشاشة</b><span class="en">src/components/</span><br>الأزرار والتابات (React)</div>
+  </div>
+  <table>
+    <tr><th style="width:36%">الملف</th><th>فيه إيه</th></tr>
+    <tr><td class="f">src/ai/search.js</td><td>الخمس خوارزميات بحث. <span class="en">runSearch</span> بتعمل البحث كله مرة واحدة وتسجّل كل خانة اتفتحت امتى، والشاشة بتعيد عرضه قدامك.</td></tr>
+    <tr><td class="f">src/ai/adversarial.js</td><td>عقل الأشباح: <span class="en">Minimax</span> و <span class="en">Alpha-beta</span> و <span class="en">Expectimax</span> و Chase، ودالة التقييم <span class="en">evaluate</span>، والباب.</td></tr>
+    <tr><td class="f">src/ai/campaign.js</td><td>Lantern Run: الـ 8 مستويات، أماكن القدرات، البوصلة (A*)، الـ par والنجوم.</td></tr>
+    <tr><td class="f">src/ai/grid.js</td><td>بيعمل المتاهة: حيطان وأوض ومية. نفس الرقم يدّي نفس المتاهة دايمًا.</td></tr>
+    <tr><td class="f">src/game/draw.js</td><td>الرسم: النور، الطرق، الأشباح، القدرات، شجرة اللعبة.</td></tr>
+    <tr><td class="f">src/ui/sound.js</td><td>الأصوات، متولّدة بالكود من غير ملفات صوت.</td></tr>
+    <tr><td class="f">src/components/</td><td>كل تاب ليه ملف: <span class="en">LanternRun</span> · <span class="en">Pathfinder</span> · <span class="en">SearchLab</span> · <span class="en">SearchRace</span> · <span class="en">ShadowHunt</span></td></tr>
+    <tr><td class="f">test/</td><td>اختبارات أوتوماتيك: إن A* دايمًا بنفس تكلفة UCS، وإن Alpha-beta بتختار نفس حركة Minimax، وإن كل مستوى ينفع يتكسب.</td></tr>
+  </table>
+  <div class="box"><h3>دور واحد في Lantern Run بيمشي كده:</h3>
+    <div class="flow" style="font-size:9.3pt">
+      <div class="st"><b>إنت تتحرك</b>أو تستخدم قدرة</div><div class="ar">←</div>
+      <div class="st"><b>جمرة؟ قدرة؟</b>تتجمع</div><div class="ar">←</div>
+      <div class="st"><b>كل شبح يفكّر</b>يبني شجرة Minimax</div><div class="ar">←</div>
+      <div class="st"><b>الحركة تترسم</b>والبوصلة تتحسب تاني</div><div class="ar">←</div>
+      <div class="st"><b>هربت؟ اتمسكت؟</b>ولا نكمّل</div>
+    </div>
+  </div>
+  <div class="foot"><span>متاهة الفانوس · دليل المشروع</span><span>10</span></div>
+</section>
+
+<!-- 11 · التشغيل -->
+<section class="page">
+  <h2><span class="n">10</span>التشغيل وتقسيم الشغل</h2>
   <div class="row c2">
     <div style="display:grid;gap:3mm;align-content:start">
       <h3>تشغّله إزاي على اللابتوب؟</h3>
@@ -362,21 +438,27 @@ npm run preview</div>
     </div>
     <div style="display:grid;gap:3mm;align-content:start">
       <h3>اقتراح لتقسيم الأدوار</h3>
-      <div class="box"><b>1. خوارزميات البحث</b><br><span style="font-size:9.8pt">يشرح BFS و DFS و UCS و Greedy و A* ويعرض معمل البحث والسباق.</span></div>
-      <div class="box"><b>2. البحث التنافسي</b><br><span style="font-size:9.8pt">يشرح Minimax و Alpha-beta و Expectimax ودالة التقييم، ويلعب لعبة الظلال.</span></div>
-      <div class="box"><b>3. الواجهة والكود</b><br><span style="font-size:9.8pt">يشرح تقسيم الملفات وإزاي الرسم والتابات شغالين.</span></div>
+      <div class="box"><b>1. خوارزميات البحث</b><br><span style="font-size:9.8pt">BFS و DFS و UCS و Greedy و A*، ويعرض Pathfinder ومعمل البحث والسباق.</span></div>
+      <div class="box"><b>2. البحث التنافسي</b><br><span style="font-size:9.8pt">Minimax و Alpha-beta و Expectimax ودالة التقييم، ويعرض Shade lab.</span></div>
+      <div class="box"><b>3. اللعبة والواجهة</b><br><span style="font-size:9.8pt">مستويات Lantern Run والقدرات والنقط والرسم والصوت.</span></div>
       <div class="box"><b>4. الاختبارات والعرض</b><br><span style="font-size:9.8pt">يشغّل npm test ويجهّز الديمو والسلايدز.</span></div>
     </div>
   </div>
   <div class="box amber">
     <h3>ديمو في 5 دقايق</h3>
-    <p>1. معمل البحث: BFS وبعدها A* وقارن عدد الخانات. &nbsp;2. ارسم مية وشغّل تاني. &nbsp;3. السباق: اقرا الجدول. &nbsp;4. لعبة الظلال: العب كام حركة واشرح الشجرة ورقم "% skipped". &nbsp;5. شغّل Autopilot وزوّد الـ Look-ahead.</p>
+    <ol style="margin:1mm 0 0;padding-right:5mm">
+      <li>العب المستوى 1 قدام الدكتور، واشرح إن الشبح ماشي بـ BFS.</li>
+      <li>افتح مستوى فيه Minimax، ولّع الشعلة واشرح الخطة اللي ظهرت.</li>
+      <li>استخدم البوصلة وقول: "دي خوارزمية A* شغّالة دلوقتي".</li>
+      <li>Pathfinder: ارسم طريق وقارنه بالخمس خوارزميات.</li>
+      <li>Shade lab: اشرح شجرة اللعبة ورقم التقليم.</li>
+    </ol>
   </div>
   <div class="box dark">
     <h3 style="color:#ffd38a">لو حد سألك "فين الذكاء الاصطناعي في المشروع؟"</h3>
-    <p>قول: <b>"في حاجتين: خوارزميات بحث بتلاقي أرخص طريق في المتاهة، وأشباح بتختار حركتها بشجرة لعبة Minimax مع تقليم Alpha-beta. والبرنامج بيورّيك الاتنين وهما بيفكروا خطوة بخطوة."</b></p>
+    <p>قول: <b>"اللعبة كلها مبنية عليه: الأشباح بتختار حركتها بشجرة لعبة Minimax مع تقليم Alpha-beta، وكل مستوى بعقل أقوى. والبوصلة هي A*، وفي Pathfinder بتتسابق مع خمس خوارزميات بحث. وفيه معامل بتورّيك كل ده خطوة بخطوة."</b></p>
   </div>
-  <div class="foot"><span>متاهة الفانوس · دليل المشروع</span><span>9</span></div>
+  <div class="foot"><span>متاهة الفانوس · دليل المشروع</span><span>11</span></div>
 </section>
 </body>
 </html>

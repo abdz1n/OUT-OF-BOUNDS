@@ -57,6 +57,17 @@ svg text { font-family: "Figtree", sans-serif; }
 .cover .toc { display: grid; grid-template-columns: 1fr 1fr; gap: 1.5mm 10mm; margin: 10mm 18mm 0; font-size: 10.5pt; color: #cfd4e2; }
 .cover .toc b { color: var(--amber); font-family: "Sora"; margin-right: 2.5mm; }
 .cover .foot { color: #8a92ad; }
+
+.lv td:first-child { font-family: "Martian Mono", monospace; font-weight: 600; width: 6mm; }
+.lv td { padding: 1.3mm 2mm 1.3mm 0; font-size: 9.4pt; }
+.lv .b { font-family: "Martian Mono", monospace; font-size: 8.4pt; color: var(--blue); white-space: nowrap; }
+.pwc { display: grid; grid-template-columns: 10mm 1fr; gap: 3mm; align-items: start; }
+.pwc .ic { width: 10mm; height: 10mm; border-radius: 2.5mm; display: grid; place-items: center; font-size: 14pt; background: var(--night); }
+.cap { font-size: 9.4pt; line-height: 1.5; }
+.score { display: grid; grid-template-columns: repeat(4, 1fr); gap: 2mm; text-align: center; }
+.score div { border: 1px solid var(--line); border-radius: 2.5mm; padding: 2mm; font-size: 9.2pt; }
+.score b { display: block; font: 600 12pt "Martian Mono", monospace; color: var(--amber); }
+.mini2 { display: grid; grid-template-columns: 1fr 1fr; gap: 5mm; }
 </style>
 </head>
 <body>
@@ -66,15 +77,16 @@ svg text { font-family: "Figtree", sans-serif; }
   <div class="top">
     <div class="tag">AI COURSE PROJECT</div>
     <h1>Lantern Labyrinth</h1>
-    <p class="sub">A maze game that shows how AI searches. Five search algorithms light up a labyrinth cell by cell, then you play against shades that plan their moves with minimax.</p>
+    <p class="sub">A maze game you play against AI. Escape shades that plan their moves with minimax, then race five search algorithms to the cheapest path, and open the labs to watch every algorithm think.</p>
     <div class="chips"><span>BFS</span><span>DFS</span><span>Uniform-cost search</span><span>Greedy best-first</span><span>A*</span><span>Minimax</span><span>Alpha-beta pruning</span><span>Expectimax</span></div>
   </div>
-  <div class="art"><img src="lab.jpg" alt="The search lab"></div>
+  <div class="art"><img src="play.jpg" alt="Lantern Run"></div>
   <div class="toc">
-    <div><b>1</b>The project at a glance</div><div><b>5</b>Using the app</div>
-    <div><b>2</b>How search works</div><div><b>6</b>How the code works</div>
-    <div><b>3</b>The five algorithms compared</div><div><b>7</b>Project files on GitHub</div>
-    <div><b>4</b>Playing against an AI</div><div><b>8</b>Running it and presenting it</div>
+    <div><b>1</b>The project at a glance</div><div><b>6</b>Levels and power-ups</div>
+    <div><b>2</b>How search works</div><div><b>7</b>Pathfinder</div>
+    <div><b>3</b>The five algorithms compared</div><div><b>8</b>The labs</div>
+    <div><b>4</b>Playing against an AI</div><div><b>9</b>How the code works</div>
+    <div><b>5</b>How to play Lantern Run</div><div><b>10</b>Files, running, presenting</div>
   </div>
   <div class="foot"><span>github.com/abdz1n/OUT-OF-BOUNDS</span><span>Project guide</span></div>
 </section>
@@ -82,51 +94,51 @@ svg text { font-family: "Figtree", sans-serif; }
 <!-- 2 · AT A GLANCE -->
 <section class="page">
   <h2><span class="n">1</span>The project at a glance</h2>
-  <p class="lead">A lantern-bearer is lost in a labyrinth. Stone costs 1 step to cross, water costs 5. The project asks the two classic questions of AI search, and answers each one with algorithms from the course.</p>
+  <p class="lead">A lantern-bearer is lost in a labyrinth. Stone costs 1 step to cross, water costs 5. The project is two games, and each one puts you against a different kind of AI from the course. Four lab tabs then show the same algorithms step by step.</p>
 
   <svg viewBox="0 0 720 250" width="100%">
     <defs><marker id="ar" markerWidth="10" markerHeight="10" refX="8" refY="5" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#5d6478"/></marker></defs>
-    <rect x="10" y="20" width="200" height="90" rx="14" fill="#fff3df" stroke="#f5d6a4"/>
-    <text x="110" y="55" text-anchor="middle" font-size="15" font-weight="700" fill="#1b1e28">Question 1</text>
-    <text x="110" y="80" text-anchor="middle" font-size="13" fill="#5d6478">How do I reach the door,</text>
-    <text x="110" y="97" text-anchor="middle" font-size="13" fill="#5d6478">as cheaply as possible?</text>
+    <rect x="10" y="20" width="200" height="90" rx="14" fill="#e4f1fb" stroke="#bcdcf3"/>
+    <text x="110" y="55" text-anchor="middle" font-size="15" font-weight="700" fill="#1b1e28">Escape the shades</text>
+    <text x="110" y="80" text-anchor="middle" font-size="13" fill="#5d6478">How does an opponent</text>
+    <text x="110" y="97" text-anchor="middle" font-size="13" fill="#5d6478">pick moves against me?</text>
     <line x1="212" y1="65" x2="285" y2="65" stroke="#5d6478" stroke-width="2" marker-end="url(#ar)"/>
-    <rect x="290" y="20" width="200" height="90" rx="14" fill="#fff" stroke="#e8951f" stroke-width="2"/>
-    <text x="390" y="52" text-anchor="middle" font-size="14" font-weight="700" fill="#1b1e28">Search algorithms</text>
-    <text x="390" y="76" text-anchor="middle" font-size="12" fill="#5d6478">BFS · DFS · UCS</text>
-    <text x="390" y="94" text-anchor="middle" font-size="12" fill="#5d6478">Greedy · A*</text>
+    <rect x="290" y="20" width="200" height="90" rx="14" fill="#fff" stroke="#3d8fd1" stroke-width="2"/>
+    <text x="390" y="52" text-anchor="middle" font-size="14" font-weight="700" fill="#1b1e28">Adversarial search</text>
+    <text x="390" y="76" text-anchor="middle" font-size="12" fill="#5d6478">Minimax · Alpha-beta</text>
+    <text x="390" y="94" text-anchor="middle" font-size="12" fill="#5d6478">Expectimax · Chase (BFS)</text>
     <line x1="492" y1="65" x2="565" y2="65" stroke="#5d6478" stroke-width="2" marker-end="url(#ar)"/>
     <rect x="570" y="20" width="140" height="90" rx="14" fill="#0b0d14"/>
-    <text x="640" y="55" text-anchor="middle" font-size="13" font-weight="700" fill="#ffd38a">Search lab</text>
-    <text x="640" y="80" text-anchor="middle" font-size="13" font-weight="700" fill="#ffd38a">+ Race</text>
-    <text x="640" y="100" text-anchor="middle" font-size="10" fill="#aeb4c8">tabs in the app</text>
+    <text x="640" y="55" text-anchor="middle" font-size="13" font-weight="700" fill="#9fd6ff">Lantern Run</text>
+    <text x="640" y="76" text-anchor="middle" font-size="11" fill="#aeb4c8">the main game</text>
+    <text x="640" y="96" text-anchor="middle" font-size="11" fill="#aeb4c8">+ Shade lab</text>
 
-    <rect x="10" y="140" width="200" height="90" rx="14" fill="#e4f1fb" stroke="#bcdcf3"/>
-    <text x="110" y="175" text-anchor="middle" font-size="15" font-weight="700" fill="#1b1e28">Question 2</text>
-    <text x="110" y="200" text-anchor="middle" font-size="13" fill="#5d6478">How does an opponent pick</text>
-    <text x="110" y="217" text-anchor="middle" font-size="13" fill="#5d6478">moves against me?</text>
+    <rect x="10" y="140" width="200" height="90" rx="14" fill="#fff3df" stroke="#f5d6a4"/>
+    <text x="110" y="175" text-anchor="middle" font-size="15" font-weight="700" fill="#1b1e28">Find the way</text>
+    <text x="110" y="200" text-anchor="middle" font-size="13" fill="#5d6478">How do I reach the door,</text>
+    <text x="110" y="217" text-anchor="middle" font-size="13" fill="#5d6478">as cheaply as possible?</text>
     <line x1="212" y1="185" x2="285" y2="185" stroke="#5d6478" stroke-width="2" marker-end="url(#ar)"/>
-    <rect x="290" y="140" width="200" height="90" rx="14" fill="#fff" stroke="#3d8fd1" stroke-width="2"/>
-    <text x="390" y="172" text-anchor="middle" font-size="14" font-weight="700" fill="#1b1e28">Adversarial search</text>
-    <text x="390" y="196" text-anchor="middle" font-size="12" fill="#5d6478">Minimax · Alpha-beta</text>
-    <text x="390" y="214" text-anchor="middle" font-size="12" fill="#5d6478">Expectimax · Chase</text>
+    <rect x="290" y="140" width="200" height="90" rx="14" fill="#fff" stroke="#e8951f" stroke-width="2"/>
+    <text x="390" y="172" text-anchor="middle" font-size="14" font-weight="700" fill="#1b1e28">Search algorithms</text>
+    <text x="390" y="196" text-anchor="middle" font-size="12" fill="#5d6478">BFS · DFS · UCS</text>
+    <text x="390" y="214" text-anchor="middle" font-size="12" fill="#5d6478">Greedy · A*</text>
     <line x1="492" y1="185" x2="565" y2="185" stroke="#5d6478" stroke-width="2" marker-end="url(#ar)"/>
     <rect x="570" y="140" width="140" height="90" rx="14" fill="#0b0d14"/>
-    <text x="640" y="182" text-anchor="middle" font-size="13" font-weight="700" fill="#9fd6ff">Shadow hunt</text>
-    <text x="640" y="204" text-anchor="middle" font-size="10" fill="#aeb4c8">tab in the app</text>
+    <text x="640" y="175" text-anchor="middle" font-size="13" font-weight="700" fill="#ffd38a">Pathfinder</text>
+    <text x="640" y="196" text-anchor="middle" font-size="11" fill="#aeb4c8">the second game</text>
+    <text x="640" y="216" text-anchor="middle" font-size="11" fill="#aeb4c8">+ Search lab, Race</text>
   </svg>
 
   <h3>Where the AI is</h3>
   <table>
-    <tr><th style="width:30%">AI idea from the course</th><th style="width:30%">Where you see it</th><th>What it does in the game</th></tr>
-    <tr><td><b>Uninformed search</b> (BFS, DFS)</td><td>Search lab, Race</td><td>Explores the maze without knowing where the door is.</td></tr>
-    <tr><td><b>Uniform-cost search</b></td><td>Search lab, Race</td><td>Always extends the cheapest route so far, so water (cost 5) is avoided.</td></tr>
-    <tr><td><b>Heuristics</b> (Greedy, A*)</td><td>Search lab, How it works</td><td>Uses h(n), the Manhattan distance to the door, to aim the search.</td></tr>
-    <tr><td><b>Admissibility</b></td><td>The weight slider</td><td>h never overestimates, so A* is optimal. Raising w above 1 breaks that.</td></tr>
-    <tr><td><b>Minimax / game trees</b></td><td>Shadow hunt</td><td>Each shade assumes you play your best reply and picks its move.</td></tr>
-    <tr><td><b>Alpha-beta pruning</b></td><td>Shadow hunt panel</td><td>Skips branches that cannot change the move; the panel counts what it saved.</td></tr>
-    <tr><td><b>Expectimax</b></td><td>Shadow hunt, brain = Expectimax</td><td>Assumes you move at random and plays for the average.</td></tr>
-    <tr><td><b>Evaluation function</b></td><td>Shadow hunt, How it works</td><td>Scores a position when the look-ahead runs out.</td></tr>
+    <tr><th style="width:30%">AI idea from the course</th><th style="width:30%">Where you meet it</th><th>What it does in the game</th></tr>
+    <tr><td><b>Uninformed search</b> (BFS, DFS)</td><td>Level 1's chaser, Pathfinder, labs</td><td>The chaser steps along its BFS shortest path to you. In Pathfinder, BFS takes fewest steps but wades through water.</td></tr>
+    <tr><td><b>Uniform-cost search</b></td><td>Pathfinder, labs</td><td>Always extends the cheapest route so far, so water (cost 5) is avoided.</td></tr>
+    <tr><td><b>Heuristics</b> (Greedy, A*)</td><td>The Compass power-up, Pathfinder</td><td>The compass runs A* with the Manhattan distance as h(n) and draws the cheapest safe path.</td></tr>
+    <tr><td><b>Minimax / game trees</b></td><td>Shades on levels 3 to 8</td><td>Each shade assumes you play your best reply and picks the move that leaves you worst off.</td></tr>
+    <tr><td><b>Alpha-beta pruning</b></td><td>The "Shade A" line, Shade lab</td><td>Skips branches that cannot change the move; the game shows how many positions it saved.</td></tr>
+    <tr><td><b>Expectimax</b></td><td>Level 2</td><td>Assumes you move at random and plays for the average.</td></tr>
+    <tr><td><b>Evaluation function</b></td><td>Every minimax shade</td><td>Scores a position when the look-ahead runs out.</td></tr>
   </table>
   <div class="foot"><span>Lantern Labyrinth · project guide</span><span>2</span></div>
 </section>
@@ -229,7 +241,7 @@ svg text { font-family: "Figtree", sans-serif; }
 <!-- 5 · ADVERSARIAL -->
 <section class="page">
   <h2><span class="n">4</span>Playing against an AI</h2>
-  <p class="lead">In the Shadow hunt you collect six embers while one or two shades chase you. Every turn, each shade builds a <b>game tree</b>: its moves, your possible replies, its next moves, and so on, as many <b>plies</b> (single moves) deep as the look-ahead slider says.</p>
+  <p class="lead">In Lantern Run you collect embers and escape while shades chase you. Every turn, each minimax shade builds a <b>game tree</b>: its moves, your possible replies, its next moves, and so on, as many <b>plies</b> (single moves) deep as its level allows (3 to 6).</p>
 
   <svg viewBox="0 0 720 270" width="100%">
     <g font-size="12" text-anchor="middle">
@@ -258,7 +270,7 @@ svg text { font-family: "Figtree", sans-serif; }
 
   <div class="row c2">
     <div class="box blue"><h3>Minimax in two lines</h3><p>Leaves are scored by the evaluation function. Going up, <b>you (MAX)</b> take the highest child and the <b>shade (MIN)</b> takes the lowest. The shade plays the move at the top that leads to the lowest score.</p></div>
-    <div class="box amber"><h3>The evaluation function</h3><p class="mono" style="font-size:8.2pt">score = 100 × embers − 3 × steps to nearest ember − Σ 60 ÷ (steps to shade + 1)</p><p style="margin-top:1.5mm">High = good for you. Steps are real maze distances (BFS from every cell).</p></div>
+    <div class="box amber"><h3>The evaluation function</h3><p class="mono" style="font-size:8.2pt">score = 100 × embers − 3 × steps to nearest ember (or to the door) − Σ 60 ÷ (steps to shade + 1)</p><p style="margin-top:1.5mm">High = good for you. Steps are real maze distances (BFS from every cell).</p></div>
   </div>
 
   <div>
@@ -291,140 +303,193 @@ svg text { font-family: "Figtree", sans-serif; }
   <div class="foot"><span>Lantern Labyrinth · project guide</span><span>5</span></div>
 </section>
 
-<!-- 6 · USING THE APP: LAB -->
+
+<!-- 6 · LANTERN RUN -->
 <section class="page">
-  <h2><span class="n">5</span>Using the app</h2>
-  <p class="lead">The app is one screen with four tabs at the top: <b>Search lab</b>, <b>Race</b>, <b>Shadow hunt</b> and <b>How it works</b>. Controls sit on the left, the board on the right.</p>
-  <h3>Search lab: watch one algorithm think</h3>
+  <h2><span class="n">5</span>How to play Lantern Run</h2>
+  <p class="lead">The first tab. <b>Goal:</b> collect every ember ◆, the door opens, escape through it before a shade catches you. It is turn-based: you move one cell, then every shade thinks and moves one cell.</p>
   <div class="shot">
-    <img src="lab.jpg" alt="The search lab">
-    <span class="pin" style="left:1.3%;top:18.3%">1</span><span class="pin" style="left:1.3%;top:36.7%">2</span><span class="pin" style="left:1.3%;top:42.5%">3</span><span class="pin" style="left:1.3%;top:49.9%">4</span><span class="pin" style="left:1.3%;top:56%">5</span><span class="pin" style="left:1.3%;top:65%">6</span><span class="pin" style="left:31%;top:20%">7</span><span class="pin" style="left:29.4%;top:86.8%">8</span><span class="pin" style="left:44.6%;top:86.8%">9</span>
+    <img src="play.jpg" alt="Lantern Run">
+    <span class="pin" style="left:1.3%;top:20%">1</span><span class="pin" style="left:1.3%;top:31%">2</span><span class="pin" style="left:1.3%;top:42%">3</span><span class="pin" style="left:1.3%;top:51%">4</span><span class="pin" style="left:1.3%;top:70%">5</span><span class="pin" style="left:1.3%;top:88%">6</span>
+    <span class="pin" style="left:53.5%;top:31%">7</span><span class="pin" style="left:38.5%;top:47%">8</span><span class="pin" style="left:73.5%;top:29.5%">9</span><span class="pin" style="left:73%;top:64%">10</span><span class="pin" style="left:62.8%;top:68%">11</span><span class="pin" style="left:37.3%;top:84%">12</span><span class="pin" style="left:28.5%;top:97%">13</span>
   </div>
   <div class="legend">
-    <div><b class="k">1</b><span>What the chosen algorithm does, its frontier and its guarantee.</span></div>
-    <div><b class="k">6</b><span>Cells opened, path length and cost, and whether it is the cheapest.</span></div>
-    <div><b class="k">2</b><span>Pick BFS, DFS, UCS, Greedy or A*. The search starts at once.</span></div>
-    <div><b class="k">7</b><span>The board: lit cells were opened, dots are the frontier, the gold line is the path. Hover a cell to read its g, h and f.</span></div>
-    <div><b class="k">3</b><span>A* only: the weight w on the guess. w = 1 is optimal; w &gt; 1 is faster but may cost more.</span></div>
-    <div><b class="k">8</b><span>Paint tools: drag on the board to draw walls or water (cost 5), or erase. Drag the lantern or the door to move them.</span></div>
-    <div><b class="k">4</b><span>Search again, Pause and Step one cell at a time (great for explaining).</span></div>
-    <div><b class="k">9</b><span>New random labyrinth, or an empty hall to draw your own.</span></div>
-    <div><b class="k">5</b><span>Speed of the animation.</span></div>
-    <div><span style="color:var(--muted)">While paused, the panel lists the next cells in the frontier with their g, h and f, in the order they will be opened.</span></div>
+    <div><b class="k">1</b><span>Your score and your lanterns (3 lives). Caught = lose one and retry the level.</span></div>
+    <div><b class="k">7</b><span>You. Arrow keys or WASD move, Space waits, or click a cell next to you.</span></div>
+    <div><b class="k">2</b><span>The level and how its shades think, e.g. minimax 3 moves ahead.</span></div>
+    <div><b class="k">8</b><span>The compass path: A*'s cheapest route to the nearest ember, bending away from shades.</span></div>
+    <div><b class="k">3</b><span>Shade A's last thought: positions searched (and what plain minimax would need), and the move it expects from you.</span></div>
+    <div><b class="k">9</b><span>A shade. With a flare lit, the dots show its planned line.</span></div>
+    <div><b class="k">4</b><span>Power-ups you have found, with their keys 1, 2, 3 (next page).</span></div>
+    <div><b class="k">10</b><span>An ember: step on it to collect it (+100).</span></div>
+    <div><b class="k">5</b><span>Event log: what you found, what the compass computed.</span></div>
+    <div><b class="k">11</b><span>A power-up lying on the floor: step on it to pick it up.</span></div>
+    <div><b class="k">6</b><span>Level map with your best stars. The next level unlocks when you clear one.</span></div>
+    <div><b class="k">12</b><span>The door: barred until every ember is collected, then it glows.</span></div>
+    <div></div>
+    <div><b class="k">13</b><span>Embers collected, the turn and the level's par (target turns).</span></div>
   </div>
-  <div class="box amber"><b>Try this in class:</b> run UCS, then A* on the same map and compare "Opened". Then paint water across the short route and watch BFS walk through it while UCS and A* go around.</div>
+  <div class="box blue"><b>Danger:</b> when a shade is 2 steps away or closer, the screen edges turn cold blue and pulse, and a low tone plays. Run, or use a power-up.</div>
   <div class="foot"><span>Lantern Labyrinth · project guide</span><span>6</span></div>
 </section>
 
-<!-- 7 · HUNT -->
+<!-- 7 · LEVELS + POWER-UPS -->
 <section class="page">
-  <h2><span class="n">5</span>Using the app (continued)</h2>
-  <h3>Shadow hunt: play against minimax</h3>
-  <div class="shot">
-    <img src="hunt.jpg" alt="The shadow hunt">
-    <span class="pin" style="left:1.3%;top:20.5%">1</span><span class="pin" style="left:1.3%;top:42%">2</span><span class="pin" style="left:1.3%;top:59.4%">3</span><span class="pin" style="left:1.3%;top:68%">4</span><span class="pin" style="left:1.3%;top:77.5%">5</span><span class="pin" style="left:36%;top:30%">6</span><span class="pin" style="left:88%;top:76%">7</span><span class="pin" style="left:29.2%;top:93.6%">8</span>
+  <h2><span class="n">6</span>Levels and power-ups</h2>
+  <p class="lead">Each level teaches one algorithm by making you play against it; a card before each level explains how its shades think. Every level is <b>tested to be winnable</b>: an automatic test plays it with minimax and wins.</p>
+  <table class="lv">
+    <tr><th></th><th style="width:19%">Level</th><th style="width:20%">Brain · look-ahead</th><th style="width:8%">Shades</th><th>In plain words</th></tr>
+    <tr><td>1</td><td>First Light</td><td><span class="b">Chase</span></td><td>1</td><td>Takes one step along its BFS shortest path to you. No planning, so lead it around a loop.</td></tr>
+    <tr><td>2</td><td>The Gambler</td><td><span class="b">Expectimax 3</span></td><td>1</td><td>Looks 3 moves ahead but assumes you move at random, so it plays the odds.</td></tr>
+    <tr><td>3</td><td>The Thinker</td><td><span class="b">Minimax 4</span></td><td>1</td><td>Assumes you play your best and picks the move that leaves you worst off.</td></tr>
+    <tr><td>4</td><td>Twin Hunters</td><td><span class="b">Chase</span></td><td>2</td><td>Two chasers, often stuck in the same corridor.</td></tr>
+    <tr><td>5</td><td>Pack Tactics</td><td><span class="b">Minimax 3</span></td><td>2</td><td>They plan together; their score rewards splitting up to cut off your escape.</td></tr>
+    <tr><td>6</td><td>Pruned Minds</td><td><span class="b">Minimax 5</span></td><td>2</td><td>Alpha-beta saves enough work to look 5 moves ahead.</td></tr>
+    <tr><td>7</td><td>Three Shades</td><td><span class="b">Minimax 4</span></td><td>3</td><td>The game tree now has four players: you, then each shade.</td></tr>
+    <tr><td>8</td><td>The Warden</td><td><span class="b">Minimax 6</span></td><td>2</td><td>The boss: 6 moves deep with pruning and best-moves-first ordering.</td></tr>
+  </table>
+
+  <h3>Power-ups: each one is AI too</h3>
+  <div class="row c3">
+    <div class="box pwc"><div class="ic" style="color:#ffd166">🧭</div><div><b>Compass · key 1</b><p class="cap">Runs <b>A*</b> to the nearest ember (or the open door). Cells next to a shade count as danger and cost 5, so the path bends around them. Lasts 6 turns, replanned every turn.</p></div></div>
+    <div class="box pwc"><div class="ic" style="color:#ff7a59">✺</div><div><b>Flare · key 2</b><p class="cap">For 4 turns you see the <b>principal line of the shade's minimax tree</b>: blue dots = where it will go, amber = the move it expects from you. Do the opposite!</p></div></div>
+    <div class="box pwc"><div class="ic" style="color:#7cc4ee">❄</div><div><b>Frost · key 3</b><p class="cap">The shades freeze for 3 turns. Grab an ember or break out of a trap.</p></div></div>
   </div>
-  <div class="legend">
-    <div><b class="k">1</b><span>What Shade A is thinking: positions alpha-beta checked against plain minimax, and the move it expects from you.</span></div>
-    <div><b class="k">5</b><span>Best moves first (move ordering, more pruning), Autopilot (the AI plays you too), Get a hint, New hunt.</span></div>
-    <div><b class="k">2</b><span>The top of its game tree. ▽ = shade picks the lowest, △ = you pick the highest, dashed = pruned, the bright line = the chosen move.</span></div>
-    <div><b class="k">6</b><span>You, the lantern. Move with the arrow keys or WASD, wait with Space, or click a cell next to you.</span></div>
-    <div><b class="k">3</b><span>1 or 2 shades, and their brain: Minimax, Expectimax or Chase (no look-ahead, for comparison).</span></div>
-    <div><b class="k">7</b><span>A shade. The dotted line is the plan it expects to play out.</span></div>
-    <div><b class="k">4</b><span>Look-ahead in plies (1 to 8). More plies = smarter, slower shades.</span></div>
-    <div><b class="k">8</b><span>Embers collected (◇ → ◆), the turn, and whose move it is.</span></div>
+
+  <h3>Score and stars</h3>
+  <div class="score">
+    <div><b>+100</b>per ember</div><div><b>+300</b>for escaping</div><div><b>+15</b>per turn under par</div><div><b>+50</b>per unused power-up</div>
   </div>
-  <div class="row c2">
-    <div class="box blue"><b>Goal:</b> collect all six embers before a shade reaches your cell. You win with all six, lose if caught, and after 300 turns it is a draw.</div>
-    <div class="box amber"><b>Try this in class:</b> play a few moves with Minimax, switch to Chase, then to Expectimax. Turn on Autopilot to let minimax play both sides.</div>
-  </div>
+  <p style="font-size:9.6pt"><b>3 stars:</b> ★ cleared · ★ no lantern lost · ★ within par. Lose all 3 lanterns and the run ends; the best run is saved in the browser.</p>
   <div class="foot"><span>Lantern Labyrinth · project guide</span><span>7</span></div>
 </section>
 
+<!-- 8 · PATHFINDER -->
 <section class="page">
-  <h2><span class="n">5</span>Using the app (continued)</h2>
-  <h3>Race: all five at once</h3>
-  <div class="shot small"><img src="race.jpg" alt="Race tab"><span class="pin" style="left:27%;top:17.7%">1</span><span class="pin" style="left:67.5%;top:50.5%">2</span><span class="pin" style="left:67.5%;top:75.3%">3</span></div>
-  <div class="legend"><div><b class="k">1</b><span>Each board: the algorithm, cells opened and its finishing place.</span></div><div><b class="k">2</b><span>Scoreboard: cells opened as bars, and the path cost (✓ = cheapest).</span></div><div><b class="k">3</b><span>Race again replays all five together.</span></div></div>
-  <h3>How it works: the explanation tab</h3>
-  <div class="shot small"><img src="about.jpg" alt="How it works tab"></div>
-  <p style="font-size:9.6pt;color:var(--muted)">Four cards explain the AI ideas with pictures drawn by the game itself, and a heat map shows the evaluation function. Use this tab as your slide while you explain.</p>
+  <h2><span class="n">7</span>Pathfinder: you against the search algorithms</h2>
+  <p class="lead">Drag from the lantern to the door (or walk with the arrow keys). <b>Stone costs 1, water costs 5.</b> When you reach the door, all five algorithms run on the same map and you see how you compare. Five rounds, each map bigger.</p>
+  <div class="shot">
+    <img src="path.jpg" alt="Pathfinder">
+    <span class="pin" style="left:1.3%;top:29%">1</span><span class="pin" style="left:1.3%;top:46%">2</span><span class="pin" style="left:1.3%;top:57%">3</span><span class="pin" style="left:1.3%;top:78%">4</span><span class="pin" style="left:29.3%;top:20.5%">5</span><span class="pin" style="left:33.5%;top:31%">6</span><span class="pin" style="left:84.2%;top:57%">7</span><span class="pin" style="left:56.6%;top:57%">8</span><span class="pin" style="left:45.6%;top:66%">9</span><span class="pin" style="left:28.6%;top:94%">10</span>
+  </div>
+  <div class="legend">
+    <div><b class="k">1</b><span>How to play. Drag back over your trace, or press Backspace, to undo.</span></div>
+    <div><b class="k">6</b><span>The lantern: start drawing here.</span></div>
+    <div><b class="k">2</b><span>Your path cost so far and its steps.</span></div>
+    <div><b class="k">7</b><span>Your path (blue).</span></div>
+    <div><b class="k">3</b><span>You vs the algorithms: path cost and cells opened. ✓ = found the cheapest path.</span></div>
+    <div><b class="k">8</b><span>The chosen algorithm's path (gold), after its search replays on the board.</span></div>
+    <div><b class="k">4</b><span>Click an algorithm to replay its search; its description is below.</span></div>
+    <div><b class="k">9</b><span>Water: costs 5, so the cheapest path often goes around it.</span></div>
+    <div><b class="k">5</b><span>Your result: stars, your cost vs the cheapest, and who you beat.</span></div>
+    <div><b class="k">10</b><span>Colour legend.</span></div>
+  </div>
+  <div class="row c2">
+    <div class="box amber"><b>Stars:</b> ★★★ your cost equals A*'s (the cheapest) · ★★ within 20% · ★ otherwise. Points = 500 × cheapest ÷ yours, +250 for the cheapest path.</div>
+    <div class="box blue"><b>The lesson:</b> the path traced here is BFS's (fewest steps) and costs 22 because it crosses water. A* goes around, pays 18, and opens only 19 cells. Shortest is not cheapest.</div>
+  </div>
   <div class="foot"><span>Lantern Labyrinth · project guide</span><span>8</span></div>
 </section>
 
-<!-- 8 · CODE -->
+<!-- 9 · LABS -->
 <section class="page">
-  <h2><span class="n">6</span>How the code works</h2>
-  <p class="lead">The code is split into layers. The AI knows nothing about the screen, so it can be tested on its own; the drawing knows nothing about React; the components connect the two.</p>
-  <svg viewBox="0 0 720 300" width="100%">
-    <defs><marker id="a3" markerWidth="10" markerHeight="10" refX="8" refY="5" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#5d6478"/></marker></defs>
-    <g font-size="12" text-anchor="middle">
-      <rect x="230" y="8" width="260" height="50" rx="10" fill="#0b0d14"/><text x="360" y="30" fill="#fff" font-weight="700">index.html + src/main.jsx</text><text x="360" y="47" fill="#aeb4c8" font-size="11">the tabs, Lenis scrolling, mounts the parts</text>
-      <rect x="20" y="96" width="160" height="62" rx="10" fill="#fff" stroke="#1b1e28"/><text x="100" y="120" font-weight="700">SearchLab.jsx</text><text x="100" y="138" fill="#5d6478" font-size="11">controls + one board</text>
-      <rect x="200" y="96" width="150" height="62" rx="10" fill="#fff" stroke="#1b1e28"/><text x="275" y="120" font-weight="700">SearchRace.jsx</text><text x="275" y="138" fill="#5d6478" font-size="11">five boards + scores</text>
-      <rect x="370" y="96" width="160" height="62" rx="10" fill="#fff" stroke="#1b1e28"/><text x="450" y="120" font-weight="700">ShadowHunt.jsx</text><text x="450" y="138" fill="#5d6478" font-size="11">game loop + mind panel</text>
-      <rect x="550" y="96" width="150" height="62" rx="10" fill="#fff" stroke="#1b1e28"/><text x="625" y="120" font-weight="700">Capture.jsx</text><text x="625" y="138" fill="#5d6478" font-size="11">How it works pictures</text>
-      <text x="20" y="86" text-anchor="start" fill="#5d6478" font-size="11">src/components (React)</text>
-      <rect x="20" y="196" width="330" height="56" rx="10" fill="#fff3df" stroke="#e8951f"/><text x="185" y="219" font-weight="700">src/ai/search.js + grid.js</text><text x="185" y="238" fill="#5d6478" font-size="11">maps, BFS, DFS, UCS, Greedy, A*, frontier view</text>
-      <rect x="370" y="196" width="330" height="56" rx="10" fill="#e4f1fb" stroke="#3d8fd1"/><text x="535" y="219" font-weight="700">src/ai/adversarial.js</text><text x="535" y="238" fill="#5d6478" font-size="11">minimax, alpha-beta, expectimax, evaluation</text>
-      <rect x="230" y="266" width="260" height="30" rx="8" fill="#f4f5f8" stroke="#9aa3b5"/><text x="360" y="286" font-weight="700">src/game/draw.js <tspan font-weight="400" fill="#5d6478">(canvas drawing)</tspan></text>
-    </g>
-    <g stroke="#5d6478" stroke-width="1.6" marker-end="url(#a3)">
-      <line x1="300" y1="58" x2="110" y2="94"/><line x1="340" y1="58" x2="275" y2="94"/><line x1="380" y1="58" x2="450" y2="94"/><line x1="420" y1="58" x2="620" y2="94"/>
-      <line x1="100" y1="158" x2="150" y2="194"/><line x1="275" y1="158" x2="230" y2="194"/><line x1="450" y1="158" x2="500" y2="194"/>
-    </g>
-  </svg>
-
-  <table>
-    <tr><th style="width:34%">Key function</th><th>What it does</th></tr>
-    <tr><td><code>runSearch(g, start, goal, algo)</code><br><span class="mono" style="color:var(--muted)">search.js</span></td><td>Runs a whole search at once and records when every cell was discovered and opened. The board then replays that record as an animation, so pausing and stepping are free.</td></tr>
-    <tr><td><code>frontierAt(run, T)</code></td><td>Rebuilds the frontier as it stood after T steps, sorted the way the algorithm will pop it. It fills the lab's frontier table.</td></tr>
-    <tr><td><code>search(game, ctx, …, depth, α, β)</code><br><span class="mono" style="color:var(--muted)">adversarial.js</span></td><td>One recursive function for minimax, alpha-beta (<code>prune</code>) and expectimax (<code>brain</code>). Agents take turns: lantern (MAX), shade A, shade B (MIN).</td></tr>
-    <tr><td><code>evaluate(game, p, shades, mask)</code></td><td>The evaluation function: scores a position for the lantern when the depth runs out.</td></tr>
-    <tr><td><code>decide(game, agent, opts)</code></td><td>Picks one agent's move. For the panel it also runs plain minimax, checks both agree, and keeps the top two levels of the tree.</td></tr>
-  </table>
-
-  <div class="box"><h3>One turn of the Shadow hunt</h3>
-    <svg viewBox="0 0 700 70" width="100%"><g font-size="11.5" text-anchor="middle">
-      <rect x="0" y="10" width="120" height="44" rx="8" fill="#fff3df" stroke="#e8951f"/><text x="60" y="30" font-weight="700">You press a key</text><text x="60" y="46" fill="#5d6478">movePlayer()</text>
-      <rect x="145" y="10" width="120" height="44" rx="8" fill="#e4f1fb" stroke="#3d8fd1"/><text x="205" y="30" font-weight="700">Shade A thinks</text><text x="205" y="46" fill="#5d6478">decide() → search()</text>
-      <rect x="290" y="10" width="120" height="44" rx="8" fill="#e4f1fb" stroke="#3d8fd1"/><text x="350" y="30" font-weight="700">Shade B thinks</text><text x="350" y="46" fill="#5d6478">decide() → search()</text>
-      <rect x="435" y="10" width="120" height="44" rx="8" fill="#fff" stroke="#1b1e28"/><text x="495" y="30" font-weight="700">GSAP animates</text><text x="495" y="46" fill="#5d6478">pieces + tree</text>
-      <rect x="580" y="10" width="120" height="44" rx="8" fill="#fff" stroke="#1b1e28"/><text x="640" y="30" font-weight="700">checkEnd()</text><text x="640" y="46" fill="#5d6478">won / caught / go on</text>
-      <g stroke="#5d6478" stroke-width="1.6" marker-end="url(#a3)"><line x1="121" y1="32" x2="142" y2="32"/><line x1="266" y1="32" x2="287" y2="32"/><line x1="411" y1="32" x2="432" y2="32"/><line x1="556" y1="32" x2="577" y2="32"/></g>
-    </g></svg>
+  <h2><span class="n">8</span>The labs: watch the algorithms think</h2>
+  <p class="lead">After the two games come four tabs made for explaining: they show every step inside the algorithms.</p>
+  <div class="mini2">
+    <div><div class="shot"><img src="lab.jpg" alt="Search lab"></div>
+      <h3 style="margin-top:2.5mm">Search lab</h3>
+      <p class="cap">Pick an algorithm and the search starts: lit cells were opened, dots are the frontier, the ring is the next cell. Pause and Step one cell at a time, read the frontier with g, h and f, paint walls or water, and set A*'s weight w.</p></div>
+    <div><div class="shot"><img src="race.jpg" alt="Race"></div>
+      <h3 style="margin-top:2.5mm">Race</h3>
+      <p class="cap">All five on one map at once. Each board shows cells opened and its finishing place; the scoreboard marks the cheapest paths with ✓.</p></div>
+  </div>
+  <div class="row" style="grid-template-columns: 1.25fr 1fr; align-items:start">
+    <div class="shot">
+      <img src="hunt.jpg" alt="Shade lab">
+      <span class="pin" style="left:1.3%;top:19%">1</span><span class="pin" style="left:1.3%;top:40%">2</span><span class="pin" style="left:1.3%;top:57%">3</span><span class="pin" style="left:1.3%;top:67%">4</span><span class="pin" style="left:1.3%;top:75.5%">5</span><span class="pin" style="left:93.5%;top:79%">6</span>
+    </div>
+    <div>
+      <h3>Shade lab</h3>
+      <p class="cap">The Lantern Run chase as a sandbox, where you set the shades' brain:</p>
+      <p class="cap" style="margin-top:1mm"><b>1</b> positions alpha-beta checked vs plain minimax · <b>2</b> the top of the game tree: ▽ shade, △ you, dashed = pruned · <b>3</b> number of shades and brain · <b>4</b> look-ahead, 1 to 8 plies · <b>5</b> best moves first, Autopilot, hint · <b>6</b> a shade and its plan.</p>
+      <h3 style="margin-top:2mm">How it works</h3>
+      <p class="cap">Cards with animated pictures of each idea. Use them as slides.</p>
+    </div>
+  </div>
+  <div class="row c2">
+    <div class="box amber"><b>Try in the Search lab:</b> run UCS, then A* on the same map and compare "Opened". Paint water across the short route and watch BFS walk through it while UCS and A* go around.</div>
+    <div class="box blue"><b>Try in the Shade lab:</b> raise the look-ahead from 2 to 8 and watch "% skipped" grow: the bigger the tree, the more alpha-beta saves. Turn on Autopilot to let minimax play both sides.</div>
   </div>
   <div class="foot"><span>Lantern Labyrinth · project guide</span><span>9</span></div>
 </section>
 
-<!-- 9 · FILES + RUNNING -->
+<!-- 10 · CODE -->
 <section class="page">
-  <h2><span class="n">7</span>Project files on GitHub</h2>
-  <p class="lead">Repository: <b>github.com/abdz1n/OUT-OF-BOUNDS</b>. Everything the app needs is in <code>src/</code>; the AI is in <code>src/ai/</code>.</p>
+  <h2><span class="n">9</span>How the code works</h2>
+  <p class="lead">The code is split into layers. The AI knows nothing about the screen, so it can be tested on its own; the drawing knows nothing about React; the components connect the two.</p>
+  <svg viewBox="0 0 720 300" width="100%">
+    <defs><marker id="a3" markerWidth="10" markerHeight="10" refX="8" refY="5" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#5d6478"/></marker></defs>
+    <g font-size="12" text-anchor="middle">
+      <rect x="230" y="8" width="260" height="50" rx="10" fill="#0b0d14"/><text x="360" y="30" fill="#fff" font-weight="700">index.html + src/main.jsx</text><text x="360" y="47" fill="#aeb4c8" font-size="11">the six tabs; mounts the parts</text>
+      <text x="20" y="86" text-anchor="start" fill="#5d6478" font-size="11">src/components (React)</text>
+      <rect x="20" y="96" width="125" height="62" rx="10" fill="#fff3df" stroke="#e8951f" stroke-width="2"/><text x="82" y="120" font-weight="700">Pathfinder</text><text x="82" y="138" fill="#5d6478" font-size="10.5">trace vs algorithms</text>
+      <rect x="157" y="96" width="125" height="62" rx="10" fill="#fff" stroke="#1b1e28"/><text x="219" y="120" font-weight="700">SearchLab</text><text x="219" y="138" fill="#5d6478" font-size="10.5">+ SearchRace</text>
+      <rect x="294" y="96" width="125" height="62" rx="10" fill="#e4f1fb" stroke="#3d8fd1" stroke-width="2"/><text x="356" y="120" font-weight="700">LanternRun</text><text x="356" y="138" fill="#5d6478" font-size="10.5">the campaign game</text>
+      <rect x="431" y="96" width="125" height="62" rx="10" fill="#fff" stroke="#1b1e28"/><text x="493" y="120" font-weight="700">ShadowHunt</text><text x="493" y="138" fill="#5d6478" font-size="10.5">the Shade lab</text>
+      <rect x="568" y="96" width="132" height="62" rx="10" fill="#fff" stroke="#1b1e28"/><text x="634" y="120" font-weight="700">Capture</text><text x="634" y="138" fill="#5d6478" font-size="10.5">How it works pictures</text>
+      <rect x="20" y="196" width="200" height="56" rx="10" fill="#fff3df" stroke="#e8951f"/><text x="120" y="219" font-weight="700">search.js + grid.js</text><text x="120" y="238" fill="#5d6478" font-size="11">maps, BFS, DFS, UCS, Greedy, A*</text>
+      <rect x="260" y="196" width="200" height="56" rx="10" fill="#fff" stroke="#1b1e28"/><text x="360" y="219" font-weight="700">campaign.js</text><text x="360" y="238" fill="#5d6478" font-size="11">levels, power-ups, compass</text>
+      <rect x="500" y="196" width="200" height="56" rx="10" fill="#e4f1fb" stroke="#3d8fd1"/><text x="600" y="219" font-weight="700">adversarial.js</text><text x="600" y="238" fill="#5d6478" font-size="11">minimax, alpha-beta, expectimax</text>
+      <rect x="150" y="266" width="420" height="30" rx="8" fill="#f4f5f8" stroke="#9aa3b5"/><text x="360" y="286" font-weight="700">src/game/draw.js <tspan font-weight="400" fill="#5d6478">(canvas)</tspan> · src/ui/sound.js <tspan font-weight="400" fill="#5d6478">(Web Audio)</tspan></text>
+    </g>
+    <g stroke="#5d6478" stroke-width="1.6" marker-end="url(#a3)">
+      <line x1="290" y1="58" x2="90" y2="94"/><line x1="320" y1="58" x2="225" y2="94"/><line x1="360" y1="58" x2="356" y2="94"/><line x1="400" y1="58" x2="490" y2="94"/><line x1="430" y1="58" x2="625" y2="94"/>
+      <line x1="82" y1="158" x2="100" y2="194"/><line x1="219" y1="158" x2="160" y2="194"/><line x1="356" y1="158" x2="358" y2="194"/><line x1="493" y1="158" x2="560" y2="194"/>
+      <line x1="258" y1="224" x2="224" y2="224"/><line x1="462" y1="224" x2="496" y2="224"/>
+    </g>
+  </svg>
+  <table>
+    <tr><th style="width:36%">Key function</th><th>What it does</th></tr>
+    <tr><td><code>runSearch(g, start, goal, algo)</code></td><td>Runs a whole search at once and records when every cell was opened. Boards replay that record, so pause and step are free.</td></tr>
+    <tr><td><code>search(game, ctx, …, depth, α, β)</code></td><td>One recursive function for minimax, alpha-beta (<code>prune</code>) and expectimax (<code>brain</code>). Agents take turns: lantern (MAX), then each shade (MIN).</td></tr>
+    <tr><td><code>evaluate(game, p, shades, mask)</code></td><td>Scores a position for the lantern when the depth runs out; heads for the door once every ember is held.</td></tr>
+    <tr><td><code>makeLevel(n)</code> · <code>compass(game)</code></td><td>Builds a level (maze, embers, door, power-ups, par) from its fixed seed. The compass copies the maze, marks cells next to shades as cost 5, and runs A*.</td></tr>
+    <tr><td><code>shadesTurn(game, opts)</code></td><td>Every shade decides and moves once; returns Shade A's tree and plan for the flare and the "Shade A" line.</td></tr>
+  </table>
+  <div class="box"><h3>One turn of Lantern Run</h3>
+    <svg viewBox="0 0 700 70" width="100%"><g font-size="11.5" text-anchor="middle">
+      <rect x="0" y="10" width="120" height="44" rx="8" fill="#fff3df" stroke="#e8951f"/><text x="60" y="30" font-weight="700">You move</text><text x="60" y="46" fill="#5d6478">or use a power-up</text>
+      <rect x="145" y="10" width="120" height="44" rx="8" fill="#fff" stroke="#1b1e28"/><text x="205" y="30" font-weight="700">Pick-ups</text><text x="205" y="46" fill="#5d6478">ember? power-up?</text>
+      <rect x="290" y="10" width="120" height="44" rx="8" fill="#e4f1fb" stroke="#3d8fd1"/><text x="350" y="30" font-weight="700">Shades think</text><text x="350" y="46" fill="#5d6478">shadesTurn() → search()</text>
+      <rect x="435" y="10" width="120" height="44" rx="8" fill="#fff" stroke="#1b1e28"/><text x="495" y="30" font-weight="700">Redraw</text><text x="495" y="46" fill="#5d6478">glide, compass, flare</text>
+      <rect x="580" y="10" width="120" height="44" rx="8" fill="#fff" stroke="#1b1e28"/><text x="640" y="30" font-weight="700">checkEnd()</text><text x="640" y="46" fill="#5d6478">escaped / caught / on</text>
+      <g stroke="#5d6478" stroke-width="1.6" marker-end="url(#a3)"><line x1="121" y1="32" x2="142" y2="32"/><line x1="266" y1="32" x2="287" y2="32"/><line x1="411" y1="32" x2="432" y2="32"/><line x1="556" y1="32" x2="577" y2="32"/></g>
+    </g></svg>
+  </div>
+  <div class="foot"><span>Lantern Labyrinth · project guide</span><span>10</span></div>
+</section>
+
+<!-- 11 · FILES + RUNNING -->
+<section class="page">
+  <h2><span class="n">10</span>Files, running, presenting</h2>
   <div class="tree">OUT-OF-BOUNDS/
-├── index.html            <span class="c">the app screen: top bar, four tabs, the How it works cards</span>
+├── index.html            <span class="c">the app screen: top bar, six tabs, the How it works cards</span>
 ├── package.json          <span class="c">dependencies and the npm scripts</span>
-├── vite.config.js        <span class="c">build settings (relative paths for GitHub Pages)</span>
 ├── src/
 │   ├── main.jsx          <span class="c">starts the app: tabs, React parts, Lenis + GSAP</span>
 │   ├── <b>ai/</b>               <span class="c">THE AI: plain JavaScript, no screen code</span>
 │   │   ├── grid.js       <span class="c">seeded labyrinths: maze, rooms, water, costs</span>
 │   │   ├── search.js     <span class="c">BFS, DFS, UCS, Greedy, A*, weighted A*, frontierAt</span>
-│   │   ├── adversarial.js<span class="c"> minimax, alpha-beta, expectimax, chase, evaluate</span>
-│   │   └── rng.js        <span class="c">seeded random numbers (map 28 is always the same)</span>
-│   ├── game/draw.js      <span class="c">canvas drawing: maze, glow, path, shades, game tree</span>
-│   ├── components/       <span class="c">React parts of the UI</span>
-│   │   ├── SearchLab.jsx, SearchRace.jsx, ShadowHunt.jsx, Capture.jsx, LightFrame.jsx
-│   │   └── reactbits/    <span class="c">LightRays, ClickSpark, CountUp (React Bits, with licence)</span>
-│   ├── ui/store.js       <span class="c">the map shared by the lab and the race; the animation clock</span>
+│   │   ├── adversarial.js<span class="c"> minimax, alpha-beta, expectimax, chase, evaluate, the door</span>
+│   │   ├── campaign.js   <span class="c">Lantern Run: 8 levels, power-ups, compass (A*), par, stars</span>
+│   │   └── rng.js        <span class="c">seeded random numbers (a seed is always the same map)</span>
+│   ├── game/draw.js      <span class="c">canvas drawing: maze, glow, paths, shades, power-ups, tree</span>
+│   ├── components/       <span class="c">LanternRun, Pathfinder, SearchLab, SearchRace, ShadowHunt, Capture</span>
+│   ├── ui/sound.js       <span class="c">sound effects made in code (no audio files)</span>
 │   └── styles/app.css    <span class="c">all styling</span>
-├── test/                 <span class="c">automatic checks of the algorithms (npm test)</span>
-│   ├── search.test.js
-│   └── adversarial.test.js
-├── docs/                 <span class="c">this guide</span>
+├── test/                 <span class="c">search, adversarial and campaign checks (npm test)</span>
+├── docs/                 <span class="c">this guide, in English and Arabic</span>
 └── .github/workflows/deploy.yml  <span class="c">tests, builds and publishes on every push</span></div>
-
-  <h2 style="margin-top:2mm"><span class="n">8</span>Running it and presenting it</h2>
   <div class="row c2">
     <div style="display:grid;gap:4mm;align-content:start">
     <div class="cmd"><span class="c"># once: install (needs Node.js 22+)</span>
@@ -436,7 +501,7 @@ npm test
 <span class="c"># offline copy for the presentation</span>
 npm run build
 npm run preview</div>
-      <div class="box amber"><h3>A 5-minute demo</h3><p>1. Search lab: BFS, then A*, compare cells opened. &nbsp;2. Paint water and re-run. &nbsp;3. Race: read the scoreboard. &nbsp;4. Shadow hunt: play, point at the tree and the "% skipped". &nbsp;5. Turn on Autopilot and raise the look-ahead.</p></div>
+      <div class="box amber"><h3>A 5-minute demo</h3><ol style="margin:0;padding-left:5mm"><li>Play level 1: the shade is a BFS chaser.</li><li>Open a minimax level, light a flare, explain its plan.</li><li>Use the compass: "this is A* running now".</li><li>Pathfinder: trace a path, compare with the five.</li><li>Shade lab: the tree and the "% skipped".</li></ol></div>
     </div>
     <div class="box">
       <h3>What <code>npm test</code> proves</h3>
@@ -444,15 +509,15 @@ npm run preview</div>
         <li>Every path is valid and its cost is right (40 random maps).</li>
         <li>A* costs exactly as much as UCS: it is optimal.</li>
         <li>No algorithm beats UCS; BFS always takes the fewest steps.</li>
-        <li>Alpha-beta returns the same value as minimax, and never searches more.</li>
-        <li>Expectimax never scores above minimax.</li>
+        <li>Alpha-beta returns the same value as minimax, and never searches more, with or without the door.</li>
+        <li>Every Lantern Run level is laid out sensibly and can be won by a minimax player without power-ups.</li>
+        <li>The compass returns a valid A* path.</li>
       </ul>
       <h3 style="margin-top:3mm">A live link</h3>
       <p>On GitHub: <b>Settings → Pages → Source: GitHub Actions</b>. After that every push publishes the app.</p>
     </div>
   </div>
-
-  <div class="foot"><span>Lantern Labyrinth · project guide</span><span>10</span></div>
+  <div class="foot"><span>Lantern Labyrinth · project guide</span><span>11</span></div>
 </section>
 </body>
 </html>

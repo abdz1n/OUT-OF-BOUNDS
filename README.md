@@ -3,7 +3,7 @@
 A maze game about AI search, made for a college AI course. Escape shades that think with minimax, alpha-beta and
 expectimax, out-plan BFS, DFS, UCS, greedy and A* to the cheapest path, then open the labs to watch every algorithm work.
 
-![The search lab: A* lighting up the labyrinth, its controls on the left](public/share.jpg)
+![Lantern Run: the compass (A*) and a flare showing the shades' minimax plan](public/share.jpg)
 
 Two games and four labs, one tab each:
 
@@ -16,7 +16,7 @@ Two games and four labs, one tab each:
 | **Shade lab** (`#hunt`) | The hunt as a sandbox: choose the shades' brain and look-ahead, see their game tree. |
 | **How it works** (`#about`) | Five animated pictures of the ideas. |
 
-**Project guide (PDF):** [docs/Lantern-Labyrinth-Guide.pdf](docs/Lantern-Labyrinth-Guide.pdf) explains the AI, the app and the code with diagrams and screenshots. Arabic version for the team: [docs/Lantern-Labyrinth-Guide-AR.pdf](docs/Lantern-Labyrinth-Guide-AR.pdf).
+**Project guide (PDF):** [docs/Lantern-Labyrinth-Guide.pdf](docs/Lantern-Labyrinth-Guide.pdf) explains the AI, how to play both games, the labs and the code, with diagrams and screenshots. Arabic version for the team: [docs/Lantern-Labyrinth-Guide-AR.pdf](docs/Lantern-Labyrinth-Guide-AR.pdf).
 
 ## The problem
 

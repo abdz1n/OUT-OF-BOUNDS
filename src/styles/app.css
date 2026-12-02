@@ -208,3 +208,4 @@ kbd { font: 500 10.5px/1 var(--font-mono); padding: 3px 5px; border: 1px solid c
 .run__think { padding: 6px 10px; border-radius: var(--r-sm); background: color-mix(in oklab, var(--world-shade) 8%, var(--bg)); border: 1px solid color-mix(in oklab, var(--world-shade) 25%, var(--line)); color: var(--world-shade); font-size: 11.5px; line-height: 1.45; }
 .run__card .run__brain { font-size: 12px; justify-content: center; text-align: center; }
 @media (max-width: 640px) { .run__over { position: fixed; z-index: 50; overflow-y: auto; } }
+.run__card .run__dot { display: none; }
