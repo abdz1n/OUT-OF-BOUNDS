@@ -48,6 +48,12 @@ Maze distances are precomputed with a BFS from every cell. On the default map (m
 UCS opens 566, and both find the cheapest path, cost 72. Greedy opens 85 but pays 120, and BFS pays 144 because it
 wades through water.
 
+## Play it without installing anything
+
+Download **[Lantern-Labyrinth.html](Lantern-Labyrinth.html)** (on GitHub: open it, then the download button) and
+double-click it. The whole app is in that one file and runs in any modern browser, offline too (fonts fall back to
+system fonts without internet). To rebuild it after changing the code: `npm run build:single`.
+
 ## Run it
 
 You need [Node.js](https://nodejs.org) 22 or newer.
