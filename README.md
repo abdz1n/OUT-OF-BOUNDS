@@ -7,7 +7,7 @@ cell by cell, then you collect six embers while shades plan their moves with min
 
 One screen, four tabs: **Search lab**, **Race**, **Shadow hunt** and **How it works** (open a tab directly with `#lab`, `#race`, `#hunt` or `#about`).
 
-**Project guide (PDF):** [docs/Lantern-Labyrinth-Guide.pdf](docs/Lantern-Labyrinth-Guide.pdf) explains the AI, the app and the code with diagrams and screenshots.
+**Project guide (PDF):** [docs/Lantern-Labyrinth-Guide.pdf](docs/Lantern-Labyrinth-Guide.pdf) explains the AI, the app and the code with diagrams and screenshots. Arabic version for the team: [docs/Lantern-Labyrinth-Guide-AR.pdf](docs/Lantern-Labyrinth-Guide-AR.pdf).
 
 ## The problem
 

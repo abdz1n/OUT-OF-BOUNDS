@@ -1,0 +1,382 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<title>متاهة الفانوس: دليل المشروع</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&family=Martian+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+@page { size: A4; margin: 0; }
+:root { --ink: #1b1e28; --muted: #5d6478; --line: #dfe2ea; --soft: #f4f5f8; --amber: #e8951f; --amber-soft: #fff3df; --blue: #3d8fd1; --blue-soft: #e4f1fb; --night: #0b0d14; --green: #2e9e6a; --red: #d0553f; --pink: #ff4f8b; }
+* { box-sizing: border-box; }
+html, body { margin: 0; background: #fff; color: var(--ink); font: 10.8pt/1.75 "IBM Plex Sans Arabic", Tahoma, sans-serif; -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+.page { width: 210mm; height: 297mm; padding: 14mm 15mm 14mm; position: relative; overflow: hidden; page-break-after: always; display: flex; flex-direction: column; gap: 4mm; }
+.page:last-child { page-break-after: auto; }
+.page > * { flex: none; }
+.foot { position: absolute; left: 15mm; right: 15mm; bottom: 7mm; display: flex; justify-content: space-between; font-size: 8.5pt; color: var(--muted); }
+h1, h2, h3 { margin: 0; font-weight: 700; }
+h2 { font-size: 19pt; line-height: 1.3; }
+h2 .n { display: inline-grid; place-items: center; width: 10mm; height: 10mm; border-radius: 50%; background: var(--amber); color: #2a1700; font-size: 13pt; margin-left: 3mm; vertical-align: middle; }
+h3 { font-size: 12pt; margin-bottom: 1mm; }
+p { margin: 0; }
+.lead { font-size: 11.5pt; color: var(--muted); }
+.en { font-family: "Martian Mono", monospace; font-size: 8.8pt; direction: ltr; unicode-bidi: isolate; background: var(--soft); padding: 0 1.4mm; border-radius: 1mm; }
+.row { display: grid; gap: 4mm; }
+.c2 { grid-template-columns: 1fr 1fr; } .c3 { grid-template-columns: repeat(3, 1fr); }
+.box { border: 1px solid var(--line); border-radius: 3mm; padding: 3.5mm 4mm; background: #fff; }
+.amber { background: var(--amber-soft); border-color: #f5d6a4; }
+.blue { background: var(--blue-soft); border-color: #bcdcf3; }
+.dark { background: var(--night); color: #eef0f6; border: 0; }
+.tag { display: inline-block; font-weight: 700; font-size: 8.5pt; padding: .4mm 3mm; border-radius: 10mm; background: var(--amber); color: #2a1700; }
+.shot { position: relative; border-radius: 3mm; overflow: hidden; box-shadow: 0 2mm 6mm rgba(20, 24, 40, .18); direction: ltr; }
+.shot img { display: block; width: 100%; }
+.pin { position: absolute; transform: translate(-50%, -50%); width: 6.5mm; height: 6.5mm; border-radius: 50%; background: var(--pink); color: #fff; font: 700 9pt/6.5mm sans-serif; text-align: center; box-shadow: 0 0 0 1mm rgba(255, 79, 139, .3); }
+.legend { display: grid; grid-template-columns: 1fr 1fr; gap: 1.2mm 6mm; font-size: 9.8pt; line-height: 1.6; }
+.legend div { display: flex; gap: 2.5mm; align-items: baseline; }
+.k { flex: none; width: 5.5mm; height: 5.5mm; border-radius: 50%; background: var(--pink); color: #fff; font: 700 8pt/5.5mm sans-serif; text-align: center; display: inline-block; }
+ul { margin: 0; padding-right: 5mm; padding-left: 0; } li { margin: .6mm 0; }
+.term { display: grid; grid-template-columns: 30mm 1fr; gap: 3mm; padding: 2.4mm 0; border-bottom: 1px solid var(--line); align-items: baseline; }
+.term b { font-size: 11pt; }
+.term small { display: block; font-family: "Martian Mono", monospace; font-size: 8pt; color: var(--muted); direction: ltr; text-align: right; }
+.flow { display: flex; align-items: center; gap: 2mm; }
+.flow .st { flex: 1; text-align: center; padding: 3mm 2mm; border-radius: 3mm; border: 1.5px solid var(--ink); background: #fff; font-size: 9.8pt; line-height: 1.5; }
+.flow .st b { display: block; font-size: 10.5pt; }
+.flow .ar { color: var(--muted); font-size: 15pt; }
+.algo { display: grid; grid-template-columns: 26mm 1fr 34mm; gap: 3mm; padding: 2.6mm 0; border-bottom: 1px solid var(--line); align-items: start; }
+.algo .nm b { display: block; font-family: "Martian Mono", monospace; font-size: 11pt; direction: ltr; text-align: right; }
+.algo .nm span { font-size: 8.8pt; color: var(--muted); }
+.algo .ok { font-size: 9.5pt; }
+.yes { color: var(--green); font-weight: 600; } .no { color: var(--red); font-weight: 600; }
+.bars { display: grid; gap: 1.6mm; font-size: 9.5pt; }
+.bars div { display: grid; grid-template-columns: 15mm 1fr; align-items: center; gap: 2mm; }
+.bars i { display: block; height: 5mm; border-radius: 1.2mm; background: #c7cbd6; position: relative; }
+.bars i span { position: absolute; top: 0; right: calc(100% + 1.5mm); font-style: normal; font-weight: 700; font-size: 9pt; line-height: 5mm; white-space: nowrap; }
+.bars .en2 { font-family: "Martian Mono", monospace; font-size: 9pt; direction: ltr; text-align: right; }
+.cmd { font: 9pt/1.75 "Martian Mono", monospace; background: var(--night); color: #f3e6c7; border-radius: 3mm; padding: 3.5mm 5mm; white-space: pre; direction: ltr; text-align: left; }
+.cmd .c { color: #8a92ad; font-family: "IBM Plex Sans Arabic", Tahoma, sans-serif; font-size: 9.5pt; }
+table { width: 100%; border-collapse: collapse; font-size: 9.8pt; }
+th { text-align: right; font-weight: 700; color: var(--muted); border-bottom: 1.5px solid var(--ink); padding: 1.5mm 0 1.5mm 3mm; }
+td { border-bottom: 1px solid var(--line); padding: 1.8mm 0 1.8mm 3mm; vertical-align: top; }
+td.f { font-family: "Martian Mono", monospace; font-size: 8.6pt; direction: ltr; text-align: right; white-space: nowrap; }
+.cover { background: var(--night); color: #eef0f6; padding: 0; gap: 0; }
+.cover .top { padding: 20mm 18mm 8mm; }
+.cover h1 { font-size: 36pt; line-height: 1.2; }
+.cover .en1 { font-family: "Martian Mono", monospace; color: #e9d3a6; font-size: 12pt; margin-top: 1mm; }
+.cover .sub { font-size: 13pt; color: #c5cada; margin-top: 4mm; max-width: 160mm; line-height: 1.8; }
+.cover .art { margin: 4mm 18mm 0; border-radius: 4mm; overflow: hidden; box-shadow: 0 4mm 14mm rgba(0,0,0,.5); }
+.cover .art img { display: block; width: 100%; }
+.cover .toc { display: grid; grid-template-columns: 1fr 1fr; gap: 1.2mm 10mm; margin: 9mm 18mm 0; font-size: 11pt; color: #cfd4e2; }
+.cover .toc b { color: var(--amber); margin-left: 2.5mm; }
+.cover .foot { color: #8a92ad; }
+</style>
+</head>
+<body>
+
+<!-- 1 · الغلاف -->
+<section class="page cover">
+  <div class="top">
+    <span class="tag">مشروع مادة الذكاء الاصطناعي</span>
+    <h1 style="margin-top:4mm">متاهة الفانوس</h1>
+    <div class="en1">Lantern Labyrinth</div>
+    <p class="sub">لعبة متاهة بتورّيك بعينك إزاي الكمبيوتر "بيفكّر": إزاي بيدوّر على طريق للخروج، وإزاي بيلعب ضدك ويتوقّع خطوتك الجاية. الدليل ده لأي حد في التيم، حتى لو أول مرة يسمع عن الموضوع.</p>
+  </div>
+  <div class="art"><img src="lab.jpg" alt=""></div>
+  <div class="toc">
+    <div><b>1</b>الفكرة في دقيقة</div><div><b>5</b>إزاي تستخدم البرنامج</div>
+    <div><b>2</b>كلمات لازم تعرفها</div><div><b>6</b>لعبة الظلال على الشاشة</div>
+    <div><b>3</b>خوارزميات البحث الخمسة</div><div><b>7</b>الكود والملفات على GitHub</div>
+    <div><b>4</b>إزاي الكمبيوتر يلعب ضدك</div><div><b>8</b>التشغيل وتقسيم الشغل</div>
+  </div>
+  <div class="foot"><span>دليل المشروع</span><span style="direction:ltr">github.com/abdz1n/OUT-OF-BOUNDS</span></div>
+</section>
+
+<!-- 2 · الفكرة -->
+<section class="page">
+  <h2><span class="n">1</span>الفكرة في دقيقة</h2>
+  <p class="lead">تخيّل متاهة، وإنت ماسك فانوس 🏮 وعايز توصل للباب. الأرض العادية الخطوة فيها بـ <b>1</b>، والمية الخطوة فيها بـ <b>5</b> (يعني المشي فيها "أغلى" وأتعب).</p>
+
+  <div class="row c2">
+    <div class="box amber">
+      <span class="tag">السؤال الأول</span>
+      <h3 style="margin-top:2mm">إزاي الكمبيوتر يلاقي طريق للباب؟</h3>
+      <p>ومش أي طريق: أرخص طريق، وبأقل مجهود ممكن.</p>
+      <p style="margin-top:2mm">الإجابة: <b>خوارزميات البحث</b> (Search). في البرنامج: تاب <b>Search lab</b> وتاب <b>Race</b>.</p>
+    </div>
+    <div class="box blue">
+      <span class="tag" style="background:var(--blue);color:#fff">السؤال التاني</span>
+      <h3 style="margin-top:2mm">إزاي الكمبيوتر يلعب ضدك؟</h3>
+      <p>"أشباح" (Shades) بتطاردك وإنت بتجمع 6 جمرات، وكل شبح بيفكّر قبل ما يتحرك.</p>
+      <p style="margin-top:2mm">الإجابة: <b>البحث التنافسي</b> (Minimax). في البرنامج: تاب <b>Shadow hunt</b>.</p>
+    </div>
+  </div>
+
+  <div class="box dark">
+    <h3 style="color:#ffd38a">طب فين "الذكاء" هنا؟</h3>
+    <p>الذكاء الاصطناعي هنا مش سحر. الكمبيوتر <b>بيجرّب احتمالات كتير بطريقة منظّمة</b>، ويختار أحسن واحد. كل الخوارزميات اللي في المشروع هي طرق مختلفة للتجريب المنظّم ده:</p>
+    <ul style="margin-top:2mm">
+      <li>في المتاهة: يجرّب خانات لحد ما يلاقي الباب.</li>
+      <li>في اللعبة: يجرّب حركات وردود (لو أنا عملت كده، هو هيعمل إيه؟) ويختار الأحسن.</li>
+    </ul>
+  </div>
+
+  <h3>المشروع ده بيورّيك الحاجات دي بالشكل:</h3>
+  <table>
+    <tr><th style="width:34%">الفكرة من المنهج</th><th>بتشوفها فين</th></tr>
+    <tr><td>البحث من غير معلومات <span class="en">BFS · DFS</span></td><td>الخانات بتنوّر بالترتيب اللي الخوارزمية دخلتها بيه</td></tr>
+    <tr><td>البحث بأقل تكلفة <span class="en">UCS</span></td><td>النور بيلف حوالين المية عشان غالية</td></tr>
+    <tr><td>البحث بالتخمين <span class="en">Greedy · A*</span></td><td>النور بيروح ناحية الباب على طول</td></tr>
+    <tr><td>شجرة اللعبة <span class="en">Minimax</span></td><td>رسمة الشجرة جوه "دماغ الشبح" بعد كل حركة</td></tr>
+    <tr><td>التقليم <span class="en">Alpha-beta</span></td><td>عدّاد بيقولك وفّر كام احتمال، والفروع المتقطّعة في الشجرة</td></tr>
+  </table>
+  <div class="foot"><span>متاهة الفانوس · دليل المشروع</span><span>2</span></div>
+</section>
+
+<!-- 3 · كلمات -->
+<section class="page">
+  <h2><span class="n">2</span>كلمات لازم تعرفها الأول</h2>
+  <p class="lead">لو فهمت الكلمات دي، هتفهم المشروع كله. كل كلمة ليها اسمها بالإنجليزي عشان هتلاقيه في البرنامج والكود.</p>
+
+  <div>
+    <div class="term"><div><b>خوارزمية</b><small>Algorithm</small></div><p>مجموعة خطوات ثابتة بنمشي عليها عشان نحل مشكلة. زي <b>وصفة الأكل</b>: نفس الخطوات تدّي نفس النتيجة.</p></div>
+    <div class="term"><div><b>البحث</b><small>Search</small></div><p>إن الكمبيوتر يدوّر على حل وسط احتمالات كتير، خطوة بخطوة. هنا: يدوّر على طريق من الفانوس للباب.</p></div>
+    <div class="term"><div><b>خانة</b><small>Cell / Node</small></div><p>كل مربع في المتاهة. "يفتح خانة" يعني يدخلها ويشوف جيرانها (فوق، تحت، يمين، شمال).</p></div>
+    <div class="term"><div><b>قائمة الانتظار</b><small>Frontier</small></div><p>الخانات اللي الكمبيوتر <b>شافها بس لسه ما دخلهاش</b>. كل خطوة بياخد واحدة منها. <b>ده أهم مفهوم:</b> الفرق الوحيد بين الخوارزميات هو "هتاخد مين من القائمة الأول؟"</p></div>
+    <div class="term"><div><b>التكلفة لحد دلوقتي</b><small>g(n)</small></div><p>مشيت كام لحد الخانة دي. كل خطوة على الأرض بـ 1، وعلى المية بـ 5.</p></div>
+    <div class="term"><div><b>التخمين</b><small>Heuristic · h(n)</small></div><p>تقدير سريع "فاضل قد إيه للباب؟" كأن مفيش حيطان: عدد الخانات بالعرض + بالطول (اسمها <b>مسافة مانهاتن</b>). التخمين ده عمره ما يزوّد عن الحقيقة، وده اللي بيخلي <span class="en">A*</span> مضمونة.</p></div>
+    <div class="term"><div><b>أرخص طريق</b><small>Optimal path</small></div><p>الطريق اللي مجموع تكلفته أقل حاجة ممكنة. مش لازم يكون أقصر في عدد الخطوات (ممكن يلف حوالين المية).</p></div>
+  </div>
+
+  <h3>كل خوارزميات البحث بتمشي على نفس الحلقة دي:</h3>
+  <div class="flow">
+    <div class="st" style="border-color:var(--amber);background:var(--amber-soft)"><b>1. ابدأ</b>حط خانة البداية في قائمة الانتظار</div><div class="ar">←</div>
+    <div class="st"><b>2. اختار</b>خد "أحسن" خانة من القائمة</div><div class="ar">←</div>
+    <div class="st"><b>3. ده الباب؟</b>لو آه: لقينا الطريق 🎉</div><div class="ar">←</div>
+    <div class="st" style="border-color:var(--blue);background:var(--blue-soft)"><b>4. لو لأ</b>ضيف جيرانها للقائمة وارجع لـ 2</div>
+  </div>
+  <p style="font-size:9.8pt;color:var(--muted)">كل مرة الحلقة دي بتلف، خانة جديدة بتنوّر على الشاشة. كلمة "أحسن" في خطوة 2 هي اللي بتفرق خوارزمية عن التانية، وده اللي في الصفحة الجاية.</p>
+  <div class="foot"><span>متاهة الفانوس · دليل المشروع</span><span>3</span></div>
+</section>
+
+<!-- 4 · الخوارزميات -->
+<section class="page">
+  <h2><span class="n">3</span>خوارزميات البحث الخمسة ببساطة</h2>
+
+  <div>
+    <div class="algo" style="border-bottom:1.5px solid var(--ink);padding-top:0"><b>الاسم</b><b>فكرتها ببساطة</b><b>بتلاقي أرخص طريق؟</b></div>
+    <div class="algo"><div class="nm"><b>BFS</b><span>البحث بالعرض</span></div><p>زي ما ترمي حجر في المية والموج يكبر دواير: تفتح كل الخانات اللي على بُعد خطوة، بعدين خطوتين، وهكذا. <b>بتاخد الأقدم في القائمة.</b></p><p class="ok"><span class="no">لأ</span>: بتلاقي أقل عدد خطوات، بس بتمشي في المية عادي كأنها أرض.</p></div>
+    <div class="algo"><div class="nm"><b>DFS</b><span>البحث بالعمق</span></div><p>زي واحد تايه بيمسك أول طريق لآخره، ولو لقاه مقفول يرجع ويجرّب غيره. <b>بتاخد الأحدث في القائمة.</b></p><p class="ok"><span class="no">لأ</span>: بتوصل وخلاص، وطريقها غالبًا طويل جدًا.</p></div>
+    <div class="algo"><div class="nm"><b>UCS</b><span>أقل تكلفة</span></div><p>دايمًا بتكمّل <b>الطريق الأرخص لحد دلوقتي</b> <span class="en">g(n)</span>. عشان كده النور بيلف حوالين المية. بس بتدوّر في كل الاتجاهات فبتتعب.</p><p class="ok"><span class="yes">آه، مضمون</span></p></div>
+    <div class="algo"><div class="nm"><b>Greedy</b><span>الطمّاعة</span></div><p>بتجري ناحية الباب على طول باستخدام <b>التخمين بس</b> <span class="en">h(n)</span>، من غير ما تحسب مشيت قد إيه. سريعة جدًا بس بتتخدع بالمية والطرق المقفولة.</p><p class="ok"><span class="no">لأ</span>: سريعة بس طريقها ممكن يبقى غالي.</p></div>
+    <div class="algo"><div class="nm"><b>A*</b><span>إيه ستار</span></div><p>بتجمع الاتنين: <b>اللي مشيته + تخمين الباقي</b> <span class="en">g + h</span>. كأنها UCS بس بتبص ناحية الباب. عندها كمان "وزن التخمين" w: لو زوّدته تبقى أسرع بس ممكن تخسر الضمان.</p><p class="ok"><span class="yes">آه، مضمون</span> (لما w = 1) وبأقل مجهود</p></div>
+  </div>
+
+  <h3>النتايج الحقيقية على متاهة رقم 28 (اللي بتفتح أول ما تشغّل البرنامج)</h3>
+  <div class="row c2">
+    <div class="box">
+      <p style="font-weight:700;margin-bottom:2mm">كام خانة فتحت؟ (المجهود · الأقل أحسن)</p>
+      <div class="bars">
+        <div><span class="en2">BFS</span><i style="width:96%"><span>584</span></i></div>
+        <div><span class="en2">DFS</span><i style="width:49%"><span>298</span></i></div>
+        <div><span class="en2">UCS</span><i style="width:93%"><span>566</span></i></div>
+        <div><span class="en2">Greedy</span><i style="width:14%;background:var(--amber)"><span>85</span></i></div>
+        <div><span class="en2">A*</span><i style="width:25%;background:var(--amber)"><span>154</span></i></div>
+      </div>
+    </div>
+    <div class="box">
+      <p style="font-weight:700;margin-bottom:2mm">تكلفة الطريق اللي لقته (الأقل أحسن)</p>
+      <div class="bars">
+        <div><span class="en2">BFS</span><i style="width:44%;background:#e9a596"><span>144</span></i></div>
+        <div><span class="en2">DFS</span><i style="width:93%;background:#e9a596"><span>304</span></i></div>
+        <div><span class="en2">UCS</span><i style="width:22%;background:var(--green)"><span>72 ✓</span></i></div>
+        <div><span class="en2">Greedy</span><i style="width:37%;background:#e9a596"><span>120</span></i></div>
+        <div><span class="en2">A*</span><i style="width:22%;background:var(--green)"><span>72 ✓</span></i></div>
+      </div>
+    </div>
+  </div>
+  <div class="box amber"><b>الخلاصة:</b> <span class="en">A*</span> هي الأذكى: نفس أرخص طريق زي <span class="en">UCS</span> (تكلفة 72) بس فتحت 154 خانة بدل 566. <span class="en">Greedy</span> أسرع واحدة بس دفعت 120. و<span class="en">BFS</span> دفعت 144 لأنها مشيت في المية.</div>
+  <div class="foot"><span>متاهة الفانوس · دليل المشروع</span><span>4</span></div>
+</section>
+
+<!-- 5 · الخصم -->
+<section class="page">
+  <h2><span class="n">4</span>إزاي الكمبيوتر يلعب ضدك</h2>
+  <p class="lead">في لعبة الظلال إنت بتجمع 6 جمرات، وفيه شبح أو اتنين بيطاردوك. لو شبح وصل لخانتك، خسرت. السؤال: الشبح بيختار حركته إزاي؟</p>
+
+  <div class="box blue">
+    <h3>الفكرة: زي لاعب الشطرنج</h3>
+    <p>قبل ما الشبح يتحرك بيقول لنفسه: <b>"لو أنا رحت يمين، إنت هترد إزاي؟ ولو رديت كده، أنا أعمل إيه بعدها؟"</b> ويكمّل كده كام خطوة لقدّام. الاحتمالات دي لما ترسمها بتطلع شكل شجرة، اسمها <b>شجرة اللعبة</b> <span class="en">Game Tree</span>. كل حركة لواحد اسمها <span class="en">ply</span>، والـ <span class="en">Look-ahead</span> هو هيبص كام <span class="en">ply</span> لقدّام.</p>
+  </div>
+
+  <div class="row" style="grid-template-columns: 1.15fr 1fr; align-items:center">
+    <svg viewBox="0 0 420 230" width="100%" style="direction:ltr">
+      <line x1="210" y1="38" x2="110" y2="100" stroke="#3d8fd1" stroke-width="3.5"/>
+      <line x1="210" y1="38" x2="310" y2="100" stroke="#9aa3b5" stroke-width="1.5"/>
+      <polygon points="210,52 230,18 190,18" fill="#3d8fd1"/>
+      <polygon points="110,96 130,130 90,130" fill="#e8951f"/>
+      <polygon points="310,96 330,130 290,130" fill="#e8951f"/>
+      <g font-family="Martian Mono" font-size="14" text-anchor="middle" font-weight="700">
+        <text x="210" y="70" fill="#3d8fd1">−3</text><text x="78" y="120" fill="#1b1e28">−3</text><text x="345" y="120" fill="#1b1e28">≥4</text>
+      </g>
+      <line x1="110" y1="130" x2="60" y2="180" stroke="#9aa3b5"/><line x1="110" y1="130" x2="160" y2="180" stroke="#9aa3b5"/>
+      <line x1="310" y1="130" x2="260" y2="180" stroke="#9aa3b5"/><line x1="310" y1="130" x2="360" y2="180" stroke="#c7cbd6" stroke-dasharray="5 5"/>
+      <g font-family="Martian Mono" font-size="13" text-anchor="middle">
+        <rect x="40" y="180" width="40" height="28" rx="6" fill="#f4f5f8" stroke="#9aa3b5"/><text x="60" y="199">−5</text>
+        <rect x="140" y="180" width="40" height="28" rx="6" fill="#f4f5f8" stroke="#9aa3b5"/><text x="160" y="199">−3</text>
+        <rect x="240" y="180" width="40" height="28" rx="6" fill="#f4f5f8" stroke="#9aa3b5"/><text x="260" y="199">4</text>
+        <rect x="340" y="180" width="40" height="28" rx="6" fill="#fff" stroke="#c7cbd6" stroke-dasharray="4 4"/><text x="360" y="199" fill="#9aa3b5">✂</text>
+      </g>
+    </svg>
+    <div style="font-size:9.8pt;line-height:1.7">
+      <p><span style="color:var(--blue);font-weight:700">▼ الشبح (MIN):</span> عايز الدرجة <b>أقل</b> حاجة ليك.</p>
+      <p><span style="color:var(--amber);font-weight:700">▲ إنت (MAX):</span> عايز الدرجة <b>أعلى</b> حاجة.</p>
+      <p><b>المربعات تحت:</b> درجة كل وضع في الآخر.</p>
+      <p style="margin-top:1.5mm">إنت هتختار الأعلى من كل فرع (−3 و ≥4)، والشبح هيختار الأقل: <b>−3</b>، فيروح الفرع الشمال (الخط الأزرق).</p>
+      <p style="margin-top:1.5mm;color:var(--red)"><b>✂ تقليم:</b> أول ما الشبح شاف 4 في الفرع اليمين عرف إنه أوحش من −3 بالنسبة له، فما كمّلش يحسب باقيه.</p>
+    </div>
+  </div>
+
+  <div class="row c3">
+    <div class="box"><span class="tag">Minimax</span><p style="margin-top:1.5mm">الشبح بيفترض إنك <b>هتلعب أحسن لعبة دايمًا</b>، ويختار الحركة اللي تخلّي أحسن رد ليك أوحش ما يمكن.</p></div>
+    <div class="box"><span class="tag">Alpha-beta</span><p style="margin-top:1.5mm"><b>تقليم</b> الفروع اللي مش هتغيّر القرار. نفس الحركة بالظبط بس أسرع بكتير: عند 8 خطوات لقدّام بيحسب <b>1,234</b> احتمال بدل <b>5,692</b>.</p></div>
+    <div class="box"><span class="tag">Expectimax / Chase</span><p style="margin-top:1.5mm"><b>Expectimax:</b> بيفترض إنك بتتحرك عشوائي فيلعب على المتوسط. <b>Chase:</b> بيجري عليك من غير تفكير، للمقارنة.</p></div>
+  </div>
+
+  <div class="box amber">
+    <h3>الشبح بيدّي "درجة" لأي وضع إزاي؟ (Evaluation function)</h3>
+    <p>مش ممكن يحسب لآخر اللعبة، فلما يوقف تفكير بيقيّم الوضع كده: <b>+100</b> لكل جمرة معاك، <b>ناقص</b> شوية كل ما أقرب جمرة تبعد، و<b>ناقص كتير</b> لو شبح قريب منك. الدرجة العالية حلوة ليك، والشبح بيحاول ينزّلها.</p>
+  </div>
+  <div class="foot"><span>متاهة الفانوس · دليل المشروع</span><span>5</span></div>
+</section>
+
+<!-- 6 · استخدام -->
+<section class="page">
+  <h2><span class="n">5</span>إزاي تستخدم البرنامج</h2>
+  <p class="lead">البرنامج شاشة واحدة فوقها 4 تابات: <b>Search lab</b> (معمل البحث) · <b>Race</b> (السباق) · <b>Shadow hunt</b> (لعبة الظلال) · <b>How it works</b> (شرح الأفكار). الأزرار على الشمال والمتاهة على اليمين.</p>
+  <h3>معمل البحث: شوف خوارزمية واحدة وهي بتفكّر</h3>
+  <div class="shot">
+    <img src="lab.jpg" alt="">
+    <span class="pin" style="left:1.3%;top:18.3%">1</span><span class="pin" style="left:1.3%;top:36.7%">2</span><span class="pin" style="left:1.3%;top:42.5%">3</span><span class="pin" style="left:1.3%;top:49.9%">4</span><span class="pin" style="left:1.3%;top:56%">5</span><span class="pin" style="left:1.3%;top:65%">6</span><span class="pin" style="left:31%;top:20%">7</span><span class="pin" style="left:29.4%;top:86.8%">8</span><span class="pin" style="left:44.6%;top:86.8%">9</span>
+  </div>
+  <div class="legend">
+    <div><span class="k">1</span><span>شرح الخوارزمية اللي اخترتها.</span></div>
+    <div><span class="k">6</span><span>النتيجة: فتحت كام خانة، طول الطريق وتكلفته، وهل هو أرخص طريق.</span></div>
+    <div><span class="k">2</span><span>اختار الخوارزمية: BFS أو DFS أو UCS أو Greedy أو A*. البحث بيبدأ على طول.</span></div>
+    <div><span class="k">7</span><span>المتاهة: المنوّر = خانات اتفتحت، النقط = قائمة الانتظار، الخط الدهبي = الطريق. حط الماوس على خانة تشوف g و h.</span></div>
+    <div><span class="k">3</span><span>لـ A* بس: وزن التخمين w. لو 1 = أرخص طريق مضمون، أكبر = أسرع بس ممكن أغلى.</span></div>
+    <div><span class="k">8</span><span>ارسم حيطان (Wall) أو مية (Water) أو امسح (Erase) بالسحب على المتاهة. وتقدر تسحب الفانوس أو الباب.</span></div>
+    <div><span class="k">4</span><span>ابدأ من الأول، وقّف، أو امشي خانة خانة (Step). ممتاز وإنت بتشرح.</span></div>
+    <div><span class="k">9</span><span>متاهة جديدة عشوائية، أو قاعة فاضية ترسم فيها بنفسك.</span></div>
+    <div><span class="k">5</span><span>سرعة الحركة.</span></div>
+    <div><span style="color:var(--muted)">وإنت واقف، البرنامج بيعرض أول الخانات في قائمة الانتظار بالترتيب اللي هتتفتح بيه.</span></div>
+  </div>
+  <div class="box amber"><b>جرّب:</b> شغّل UCS وبعدها A* على نفس المتاهة وقارن رقم "Opened". بعد كده ارسم مية على الطريق القصير، وشوف BFS بتمشي فيها و UCS و A* بيلفّوا حواليها.</div>
+  <div class="foot"><span>متاهة الفانوس · دليل المشروع</span><span>6</span></div>
+</section>
+
+<!-- 7 · الظلال + السباق -->
+<section class="page">
+  <h2><span class="n">6</span>لعبة الظلال والسباق على الشاشة</h2>
+  <div class="shot">
+    <img src="hunt.jpg" alt="">
+    <span class="pin" style="left:1.3%;top:20.5%">1</span><span class="pin" style="left:1.3%;top:42%">2</span><span class="pin" style="left:1.3%;top:59.4%">3</span><span class="pin" style="left:1.3%;top:68%">4</span><span class="pin" style="left:1.3%;top:77.5%">5</span><span class="pin" style="left:36%;top:30%">6</span><span class="pin" style="left:88%;top:76%">7</span><span class="pin" style="left:29.2%;top:93.6%">8</span>
+  </div>
+  <div class="legend">
+    <div><span class="k">1</span><span>"دماغ الشبح": حسب كام احتمال، ووفّر قد إيه بالتقليم، ومتوقّع إنك تعمل إيه.</span></div>
+    <div><span class="k">5</span><span>ترتيب أحسن الحركات الأول (تقليم أكتر)، Autopilot (الكمبيوتر يلعب بدالك)، تلميح، لعبة جديدة.</span></div>
+    <div><span class="k">2</span><span>شجرة اللعبة: ▼ الشبح، ▲ إنت، المتقطّع = اتقلّم، الخط المنوّر = الحركة اللي اختارها.</span></div>
+    <div><span class="k">6</span><span>ده إنت (الفانوس). اتحرك بالأسهم أو WASD، و Space تستنى دور، أو دوس على خانة جنبك.</span></div>
+    <div><span class="k">3</span><span>عدد الأشباح (1 أو 2) وطريقة تفكيرهم: Minimax أو Expectimax أو Chase.</span></div>
+    <div><span class="k">7</span><span>شبح، والنقط اللي جنبه هي الخطة اللي متوقّعها.</span></div>
+    <div><span class="k">4</span><span>بيبص كام خطوة لقدّام (1 لـ 8). أكتر = أذكى وأبطأ.</span></div>
+    <div><span class="k">8</span><span>الجمرات اللي جمعتها، رقم الدور، ودور مين.</span></div>
+  </div>
+  <div class="row" style="grid-template-columns: 1.1fr 1fr; align-items:center">
+    <div class="shot"><img src="race.jpg" alt=""></div>
+    <div>
+      <h3>تاب السباق (Race)</h3>
+      <p style="font-size:10pt">الخمس خوارزميات بيشتغلوا مع بعض على نفس المتاهة. كل لوحة مكتوب فيها فتحت كام خانة وجت رقم كام، والجدول بيحط ✓ جنب اللي لقت أرخص طريق. زرار <b>Race again</b> يعيد السباق.</p>
+      <h3 style="margin-top:3mm">تاب الشرح (How it works)</h3>
+      <p style="font-size:10pt">كروت بتشرح الأفكار بصور من اللعبة نفسها. ينفع تستخدمه كسلايد وإنت بتشرح.</p>
+    </div>
+  </div>
+  <div class="foot"><span>متاهة الفانوس · دليل المشروع</span><span>7</span></div>
+</section>
+
+<!-- 8 · الكود -->
+<section class="page">
+  <h2><span class="n">7</span>الكود والملفات على GitHub</h2>
+  <p class="lead">المشروع موجود على <span class="en">github.com/abdz1n/OUT-OF-BOUNDS</span>. الكود متقسّم لطبقات: <b>"العقل"</b> لوحده، <b>"الرسم"</b> لوحده، و<b>"الشاشة"</b> بتربطهم ببعض. كده كل واحد في التيم يقدر يشتغل في جزء من غير ما يبوّظ التاني.</p>
+
+  <div class="flow" style="direction:rtl">
+    <div class="st" style="background:var(--amber-soft);border-color:var(--amber)"><b>🧠 العقل</b><span class="en">src/ai/</span><br>الخوارزميات بس، من غير أي شاشة</div><div class="ar">←</div>
+    <div class="st"><b>🎨 الرسم</b><span class="en">src/game/draw.js</span><br>يرسم المتاهة والشجرة</div><div class="ar">←</div>
+    <div class="st" style="background:var(--blue-soft);border-color:var(--blue)"><b>🖥️ الشاشة</b><span class="en">src/components/</span><br>الأزرار والتابات (React)</div>
+  </div>
+
+  <table>
+    <tr><th style="width:36%">الملف</th><th>فيه إيه</th></tr>
+    <tr><td class="f">src/ai/search.js</td><td>الخمس خوارزميات بحث. الدالة <span class="en">runSearch</span> بتعمل البحث كله مرة واحدة وتسجّل كل خانة اتفتحت امتى، والشاشة بتعيد عرضه كأنه بيحصل قدامك.</td></tr>
+    <tr><td class="f">src/ai/adversarial.js</td><td>لعبة الظلال: <span class="en">Minimax</span> و <span class="en">Alpha-beta</span> و <span class="en">Expectimax</span> ودالة التقييم <span class="en">evaluate</span>.</td></tr>
+    <tr><td class="f">src/ai/grid.js</td><td>بيعمل المتاهة: الحيطان والأوض والمية. نفس الرقم (زي 28) يدّي نفس المتاهة دايمًا.</td></tr>
+    <tr><td class="f">src/game/draw.js</td><td>الرسم على الشاشة: النور، الطريق الدهبي، الأشباح، شجرة اللعبة.</td></tr>
+    <tr><td class="f">src/components/</td><td>كل تاب ليه ملف: <span class="en">SearchLab</span> · <span class="en">SearchRace</span> · <span class="en">ShadowHunt</span> · <span class="en">Capture</span>.</td></tr>
+    <tr><td class="f">src/main.jsx · index.html</td><td>بداية البرنامج: التابات وشكل الشاشة.</td></tr>
+    <tr><td class="f">src/styles/app.css</td><td>الألوان والشكل.</td></tr>
+    <tr><td class="f">test/</td><td>اختبارات أوتوماتيك بتتأكد إن الخوارزميات صح (مثلًا إن A* دايمًا بتلاقي نفس تكلفة UCS، وإن Alpha-beta بتختار نفس حركة Minimax).</td></tr>
+    <tr><td class="f">docs/</td><td>الدليل ده (عربي وإنجليزي).</td></tr>
+  </table>
+
+  <div class="box"><h3>دور واحد في لعبة الظلال بيمشي كده:</h3>
+    <div class="flow" style="font-size:9.5pt">
+      <div class="st"><b>إنت تتحرك</b></div><div class="ar">←</div>
+      <div class="st"><b>الشبح A يفكّر</b>يبني الشجرة</div><div class="ar">←</div>
+      <div class="st"><b>الشبح B يفكّر</b></div><div class="ar">←</div>
+      <div class="st"><b>الحركة تترسم</b>بأنيميشن</div><div class="ar">←</div>
+      <div class="st"><b>كسبت؟ اتمسكت؟</b>ولا نكمّل</div>
+    </div>
+  </div>
+  <div class="foot"><span>متاهة الفانوس · دليل المشروع</span><span>8</span></div>
+</section>
+
+<!-- 9 · التشغيل -->
+<section class="page">
+  <h2><span class="n">8</span>التشغيل وتقسيم الشغل</h2>
+  <div class="row c2">
+    <div style="display:grid;gap:3mm;align-content:start">
+      <h3>تشغّله إزاي على اللابتوب؟</h3>
+      <p style="font-size:10pt">محتاج تنزّل <b>Node.js</b> (نسخة 22 أو أحدث) مرة واحدة من nodejs.org. بعدها افتح فولدر المشروع واكتب في الـ Terminal:</p>
+      <div class="cmd"><span class="c"># مرة واحدة بس: تنزيل المكتبات</span>
+npm install
+
+<span class="c"># تشغيل البرنامج</span>
+npm run dev
+<span class="c"># وافتح: http://localhost:5173</span>
+
+<span class="c"># التأكد إن الخوارزميات صح</span>
+npm test
+
+<span class="c"># نسخة تشتغل من غير نت للعرض</span>
+npm run build
+npm run preview</div>
+      <p style="font-size:9.6pt;color:var(--muted)"><b>لينك أونلاين:</b> من GitHub افتح Settings ← Pages ← Source: GitHub Actions، ومن بعدها أي تعديل بيتنشر لوحده.</p>
+    </div>
+    <div style="display:grid;gap:3mm;align-content:start">
+      <h3>اقتراح لتقسيم الأدوار</h3>
+      <div class="box"><b>1. خوارزميات البحث</b><br><span style="font-size:9.8pt">يشرح BFS و DFS و UCS و Greedy و A* ويعرض معمل البحث والسباق.</span></div>
+      <div class="box"><b>2. البحث التنافسي</b><br><span style="font-size:9.8pt">يشرح Minimax و Alpha-beta و Expectimax ودالة التقييم، ويلعب لعبة الظلال.</span></div>
+      <div class="box"><b>3. الواجهة والكود</b><br><span style="font-size:9.8pt">يشرح تقسيم الملفات وإزاي الرسم والتابات شغالين.</span></div>
+      <div class="box"><b>4. الاختبارات والعرض</b><br><span style="font-size:9.8pt">يشغّل npm test ويجهّز الديمو والسلايدز.</span></div>
+    </div>
+  </div>
+  <div class="box amber">
+    <h3>ديمو في 5 دقايق</h3>
+    <p>1. معمل البحث: BFS وبعدها A* وقارن عدد الخانات. &nbsp;2. ارسم مية وشغّل تاني. &nbsp;3. السباق: اقرا الجدول. &nbsp;4. لعبة الظلال: العب كام حركة واشرح الشجرة ورقم "% skipped". &nbsp;5. شغّل Autopilot وزوّد الـ Look-ahead.</p>
+  </div>
+  <div class="box dark">
+    <h3 style="color:#ffd38a">لو حد سألك "فين الذكاء الاصطناعي في المشروع؟"</h3>
+    <p>قول: <b>"في حاجتين: خوارزميات بحث بتلاقي أرخص طريق في المتاهة، وأشباح بتختار حركتها بشجرة لعبة Minimax مع تقليم Alpha-beta. والبرنامج بيورّيك الاتنين وهما بيفكروا خطوة بخطوة."</b></p>
+  </div>
+  <div class="foot"><span>متاهة الفانوس · دليل المشروع</span><span>9</span></div>
+</section>
+</body>
+</html>
