@@ -13,7 +13,8 @@ const EMPTY = [];
 export const popcount = m => { let n = 0; while (m) { m &= m - 1; n++; } return n; };
 
 // A hunt: the labyrinth, its move lists, the maze distance between every pair of cells, and where everyone stands.
-export function makeHunt({ seed = 1, shades = 2, embers = 6, cols = 21, rows = 15 } = {}) {
+// exit: in the campaign the embers open a door, and the hunt is won only on it.
+export function makeHunt({ seed = 1, shades = 2, embers = 6, cols = 21, rows = 15, exit = false } = {}) {
   const rnd = rng(seed), g = newGrid(cols, rows, WALL);
   carveMaze(g, .3, rnd);
   const N = g.cells.length, adj = new Array(N);
@@ -34,23 +35,27 @@ export function makeHunt({ seed = 1, shades = 2, embers = 6, cols = 21, rows = 1
     const q = [s]; dist[s * N + s] = 0;
     for (let h = 0; h < q.length; h++) for (const { to } of adj[q[h]]) if (dist[s * N + to] === 999) { dist[s * N + to] = dist[s * N + q[h]] + 1; q.push(to); }
   }
-  const player = cols + 1, shadeCells = [N - cols - 2, 2 * cols - 2].slice(0, shades), list = [];
+  const mid = (rows >> 1 | 1) * cols + (cols >> 1 | 1); // an odd cell near the middle, always carved
+  const player = cols + 1, shadeCells = [N - cols - 2, 2 * cols - 2, mid].slice(0, shades), list = [];
+  const door = exit ? N - 2 * cols + 1 : -1; // bottom left
   for (const i of shuffle([...Array(N).keys()].filter(i => adj[i]), rnd)) {
     if (list.length === embers) break;
-    if (dist[player * N + i] < 5 || shadeCells.some(s => dist[s * N + i] < 4) || list.some(e => dist[e * N + i] < 5)) continue;
+    if (i === door || dist[player * N + i] < 5 || shadeCells.some(s => dist[s * N + i] < 4) || list.some(e => dist[e * N + i] < 5)) continue;
     list.push(i);
   }
   const emberAt = new Int8Array(N).fill(-1);
   list.forEach((e, k) => { emberAt[e] = k; });
-  return { seed, g, N, adj, dist, player, shades: shadeCells, embers: list, emberAt, mask: 0, full: (1 << list.length) - 1, turn: 0, over: null };
+  return { seed, g, N, adj, dist, player, shades: shadeCells, embers: list, emberAt, mask: 0, full: (1 << list.length) - 1, exit: door, turn: 0, over: null };
 }
 
 // The score of a position for the lantern: the lantern (max) wants it high, the shades (min) want it low.
+export const isWon = (game, p, mask) => mask === game.full && (game.exit < 0 || p === game.exit);
+
 export function evaluate(game, p, sh, mask, left) {
   if (sh.includes(p)) return -1000 - left; // caught: sooner is worse
-  if (mask === game.full) return 1000 + left;
+  if (isWon(game, p, mask)) return 1000 + left;
   const { N, dist: D, embers } = game;
-  let near = 99;
+  let near = mask === game.full ? D[p * N + game.exit] : 99; // all embers in hand: head for the door
   for (let k = 0; k < embers.length; k++) if (!(mask >> k & 1)) near = Math.min(near, D[p * N + embers[k]]);
   let v = 100 * popcount(mask) - 3 * near;
   for (const s of sh) v -= 60 / (D[p * N + s] + 1);
@@ -75,7 +80,7 @@ function orderedMoves(game, p, sh, mask, agent) {
 export function search(game, ctx, p, sh, mask, agent, depth, alpha, beta, rec, ply) {
   ctx.nodes++;
   ctx.pv[ply] = EMPTY;
-  if (depth === 0 || sh.includes(p) || mask === game.full) return evaluate(game, p, sh, mask, depth);
+  if (depth === 0 || sh.includes(p) || isWon(game, p, mask)) return evaluate(game, p, sh, mask, depth);
   const max = agent === 0, next = (agent + 1) % (sh.length + 1);
   const moves = ctx.order ? orderedMoves(game, p, sh, mask, agent) : game.adj[max ? p : sh[agent - 1]];
   const chance = max && ctx.brain === 'expectimax' && ply > 0;
@@ -138,7 +143,7 @@ export function decide(game, agent, { depth = 4, brain = 'minimax', order = true
 
 export function checkEnd(game, maxTurns = 300) {
   if (game.shades.includes(game.player)) game.over = 'caught';
-  else if (game.mask === game.full) game.over = 'won';
+  else if (isWon(game, game.player, game.mask)) game.over = 'won';
   else if (game.turn >= maxTurns) game.over = 'draw';
   return game.over;
 }

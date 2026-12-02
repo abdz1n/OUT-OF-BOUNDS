@@ -74,15 +74,39 @@ export function drawDoor(ctx, x, y, cs) {
   ctx.strokeStyle = WORLD.glow; ctx.lineWidth = Math.max(1.2, cs * .1); ctx.stroke();
 }
 
-export function drawPath(ctx, path, cols, cs, p) {
+export function drawPath(ctx, path, cols, cs, p, color = WORLD.glow, glow = WORLD.ember, width = Math.max(2, cs * .26)) {
   if (path.length < 2 || p <= 0) return;
   const seg = Math.min(1, p) * (path.length - 1), n = Math.floor(seg), f = seg - n;
   ctx.beginPath();
   let [x, y] = center(path[0], cols, cs); ctx.moveTo(x, y);
   for (let i = 1; i <= n; i++) { [x, y] = center(path[i], cols, cs); ctx.lineTo(x, y); }
   if (n < path.length - 1) { const [x2, y2] = center(path[n + 1], cols, cs); ctx.lineTo(x + (x2 - x) * f, y + (y2 - y) * f); }
-  ctx.lineJoin = ctx.lineCap = 'round'; ctx.lineWidth = Math.max(2, cs * .26);
-  ctx.strokeStyle = WORLD.glow; ctx.shadowColor = WORLD.ember; ctx.shadowBlur = cs * .9; ctx.stroke(); ctx.shadowBlur = 0;
+  ctx.lineJoin = ctx.lineCap = 'round'; ctx.lineWidth = width;
+  ctx.strokeStyle = color; ctx.shadowColor = glow; ctx.shadowBlur = cs * .9; ctx.stroke(); ctx.shadowBlur = 0;
+}
+
+export const POWER_COLORS = { compass: '#ffd166', flare: '#ff7a59', frost: '#bfe9ff' };
+
+// A power-up's icon: compass needle, flare burst, frost flake.
+export function drawPower(ctx, kind, x, y, r, now = 0) {
+  const c = POWER_COLORS[kind];
+  ctx.save(); ctx.translate(x, y);
+  ctx.shadowColor = c; ctx.shadowBlur = r * 1.6; ctx.strokeStyle = c; ctx.fillStyle = c; ctx.lineWidth = Math.max(1.2, r * .16); ctx.lineCap = 'round';
+  if (kind === 'compass') {
+    ctx.beginPath(); ctx.arc(0, 0, r, 0, 7); ctx.stroke();
+    ctx.rotate(reducedMotion() ? .6 : now / 900);
+    ctx.beginPath(); ctx.moveTo(0, -r * .75); ctx.lineTo(r * .22, 0); ctx.lineTo(0, r * .75); ctx.lineTo(-r * .22, 0); ctx.closePath(); ctx.fill();
+  } else if (kind === 'flare') {
+    for (let k = 0; k < 8; k++) { const a = k * Math.PI / 4, l = k & 1 ? .55 : 1; ctx.beginPath(); ctx.moveTo(Math.cos(a) * r * .3, Math.sin(a) * r * .3); ctx.lineTo(Math.cos(a) * r * l, Math.sin(a) * r * l); ctx.stroke(); }
+    ctx.beginPath(); ctx.arc(0, 0, r * .25, 0, 7); ctx.fill();
+  } else {
+    for (let k = 0; k < 3; k++) {
+      ctx.rotate(Math.PI / 3);
+      ctx.beginPath(); ctx.moveTo(0, -r); ctx.lineTo(0, r); ctx.stroke();
+      for (const sy of [-1, 1]) { ctx.beginPath(); ctx.moveTo(-r * .3, sy * r * .75); ctx.lineTo(0, sy * r * .5); ctx.lineTo(r * .3, sy * r * .75); ctx.stroke(); }
+    }
+  }
+  ctx.restore();
 }
 
 // The labyrinth with a search replayed to t expansions: opened cells glow and cool, the frontier flickers,
@@ -140,7 +164,7 @@ export function drawHud(ctx, w, label, value) {
 // The hunt: the labyrinth, the lantern's light, the embers, the shades and the line the shade expects.
 // pos: { player: [x, y], shades: [[x, y]...] } in pixels, already eased by the caller.
 export function drawHunt(ctx, w, game, pos, opts) {
-  const { now = 0, trails = null, hint = null, hintAlpha = 0 } = opts;
+  const { now = 0, trails = null, hint = null, hintAlpha = 0, guide = null, frozen = false } = opts;
   const g = game.g, cols = g.cols, cs = w / cols, still = reducedMotion();
   const [px, py] = pos.player;
   ctx.fillStyle = WORLD.night; ctx.fillRect(0, 0, w, g.rows * cs);
@@ -168,6 +192,26 @@ export function drawHunt(ctx, w, game, pos, opts) {
     ctx.setLineDash([]);
   }
 
+  if (game.exit >= 0) { // the door: dim and barred until every ember is in hand
+    const [dx, dy] = center(game.exit, cols, cs), open = game.mask === game.full;
+    if (open) {
+      const R = cs * (1.4 + (still ? 0 : .25 * Math.sin(now / 200))), gr = ctx.createRadialGradient(dx, dy, 0, dx, dy, R);
+      gr.addColorStop(0, rgba(WORLD.glow, .6)); gr.addColorStop(1, rgba(WORLD.glow, 0));
+      ctx.fillStyle = gr; ctx.beginPath(); ctx.arc(dx, dy, R, 0, 7); ctx.fill();
+    }
+    ctx.globalAlpha = open ? 1 : .55; drawDoor(ctx, dx, dy, cs); ctx.globalAlpha = 1;
+    if (!open) {
+      ctx.strokeStyle = WORLD.muted; ctx.lineWidth = Math.max(1, cs * .06);
+      for (const k of [-1, 0, 1]) { ctx.beginPath(); ctx.moveTo(dx + k * cs * .14, dy - cs * .22); ctx.lineTo(dx + k * cs * .14, dy + cs * .38); ctx.stroke(); }
+    }
+  }
+  (game.pickups || []).forEach(pk => { if (!pk.got) drawPower(ctx, pk.kind, ...center(pk.cell, cols, cs), cs * .26, now); });
+  if (guide && guide.length > 1) { // the compass: A*'s path, marching toward the target
+    ctx.save(); ctx.strokeStyle = POWER_COLORS.compass; ctx.shadowColor = POWER_COLORS.compass; ctx.shadowBlur = cs * .5;
+    ctx.lineWidth = cs * .12; ctx.lineCap = ctx.lineJoin = 'round'; ctx.setLineDash([cs * .25, cs * .25]); ctx.lineDashOffset = still ? 0 : -now / 40;
+    ctx.beginPath(); guide.forEach((cell, j) => { const [x, y] = center(cell, cols, cs); j ? ctx.lineTo(x, y) : ctx.moveTo(x, y); }); ctx.stroke(); ctx.restore();
+  }
+
   game.embers.forEach((e, j) => {
     if (game.mask >> j & 1) return;
     const [x, y] = center(e, cols, cs), s = cs * .17 * (1 + (still ? 0 : .12 * Math.sin(now / 250 + j)));
@@ -190,14 +234,16 @@ export function drawHunt(ctx, w, game, pos, opts) {
   pos.shades.forEach(([sx, sy0], j) => {
     const sy = sy0 + (still ? 0 : Math.sin(now / 300 + j * 2) * cs * .05);
     const body = ctx.createRadialGradient(sx, sy, 0, sx, sy, cs * .62);
-    body.addColorStop(0, rgba(WORLD.shade, .95)); body.addColorStop(.45, rgba(WORLD.shade, .45)); body.addColorStop(1, rgba(WORLD.shade, 0));
+    const tint = frozen ? '#e8f7ff' : WORLD.shade;
+    body.addColorStop(0, rgba(tint, .95)); body.addColorStop(.45, rgba(tint, .45)); body.addColorStop(1, rgba(tint, 0));
     ctx.fillStyle = body; ctx.beginPath(); ctx.arc(sx, sy, cs * .62, 0, 7); ctx.fill();
     const ang = Math.atan2(py - sy, px - sx), ex = Math.cos(ang) * cs * .1, ey = Math.sin(ang) * cs * .1, qx = -Math.sin(ang) * cs * .1, qy = Math.cos(ang) * cs * .1;
     ctx.fillStyle = WORLD.night;
     for (const sgn of [1, -1]) { ctx.beginPath(); ctx.arc(sx + ex + sgn * qx, sy + ey + sgn * qy, cs * .06, 0, 7); ctx.fill(); }
+    if (frozen) { ctx.strokeStyle = POWER_COLORS.frost; ctx.lineWidth = cs * .05; ctx.setLineDash([cs * .08, cs * .08]); ctx.beginPath(); ctx.arc(sx, sy, cs * .45, 0, 7); ctx.stroke(); ctx.setLineDash([]); }
     if (pos.shades.length > 1) {
       ctx.font = `500 ${Math.round(cs * .26)}px ${MONO}`; ctx.textAlign = 'center'; ctx.textBaseline = 'middle';
-      ctx.fillStyle = WORLD.ink; ctx.fillText('AB'[j], sx + cs * .38, sy - cs * .38);
+      ctx.fillStyle = WORLD.ink; ctx.fillText('ABC'[j], sx + cs * .38, sy - cs * .38);
     }
   });
 }

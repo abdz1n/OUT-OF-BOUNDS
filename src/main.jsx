@@ -6,10 +6,14 @@ import Lenis from 'lenis';
 import SearchLab from './components/SearchLab.jsx';
 import SearchRace from './components/SearchRace.jsx';
 import ShadowHunt from './components/ShadowHunt.jsx';
+import LanternRun from './components/LanternRun.jsx';
+import Pathfinder from './components/Pathfinder.jsx';
 import LightFrame from './components/LightFrame.jsx';
 import Capture from './components/Capture.jsx';
 
 const mount = (sel, el) => document.querySelectorAll(sel).forEach(node => createRoot(node).render(el(node)));
+mount('#lantern-run', () => <LanternRun />);
+mount('#pathfinder', () => <Pathfinder />);
 mount('#search-lab', () => <SearchLab />);
 mount('#search-race', () => <SearchRace />);
 mount('#hunt-game', () => <ShadowHunt />);
@@ -18,13 +22,13 @@ mount('[data-capture]', n => <Capture kind={n.dataset.capture} />);
 
 // one view at a time, chosen by the tab (and the address, so #hunt opens the hunt)
 const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
-const VIEWS = ['lab', 'race', 'hunt', 'about'];
+const VIEWS = ['play', 'path', 'lab', 'race', 'hunt', 'about'];
 function show(name, animate = true) {
-  if (!VIEWS.includes(name)) name = 'lab';
+  if (!VIEWS.includes(name)) name = 'play';
   for (const v of VIEWS) document.getElementById(`view-${v}`).hidden = v !== name;
   document.querySelectorAll('.tab').forEach(t => t.setAttribute('aria-selected', t.dataset.view === name));
   window.scrollTo(0, 0);
-  if (animate && !reduce) gsap.fromTo(`#view-${name}`, { autoAlpha: 0, y: 10 }, { autoAlpha: 1, y: 0, duration: .35, ease: 'power2.out' });
+  if (animate && !reduce) gsap.fromTo(`#view-${name}`, { autoAlpha: 0, y: 10 }, { autoAlpha: 1, y: 0, duration: .35, ease: 'power2.out', clearProps: 'transform' }); // a leftover transform would trap the games' full-screen cards
   dispatchEvent(new Event('resize')); // canvases in a view that was hidden size themselves again
 }
 addEventListener('hashchange', () => show(location.hash.slice(1)));

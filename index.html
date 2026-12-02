@@ -3,8 +3,8 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>Lantern Labyrinth: AI search project</title>
-<meta name="description" content="An AI course project: watch BFS, DFS, UCS, greedy and A* search a labyrinth, then play against shades that plan with minimax and alpha-beta pruning.">
+<title>Lantern Labyrinth: an AI search game</title>
+<meta name="description" content="An AI course game: escape shades that think with minimax, alpha-beta and expectimax, race BFS, DFS, UCS, greedy and A* to the cheapest path, and watch every algorithm work.">
 <meta property="og:title" content="Lantern Labyrinth: AI search project">
 <meta property="og:image" content="share.jpg">
 <link rel="icon" href="favicon.svg" type="image/svg+xml">
@@ -19,19 +19,32 @@
   <header class="topbar">
     <div class="brand">
       <span class="brand__mark" aria-hidden="true"></span>
-      <div><h1>Lantern Labyrinth</h1><p>AI search project · BFS · DFS · UCS · Greedy · A* · Minimax</p></div>
+      <div><h1>Lantern Labyrinth</h1><p>An AI search game · A* · BFS · Minimax · Alpha-beta</p></div>
     </div>
     <nav class="tabs" role="tablist" aria-label="Views">
+      <a class="tab tab--play" role="tab" href="#play" data-view="play">Lantern Run</a>
+      <a class="tab tab--play" role="tab" href="#path" data-view="path">Pathfinder</a>
+      <span class="tabs__sep" aria-hidden="true"></span>
       <a class="tab" role="tab" href="#lab" data-view="lab">Search lab</a>
       <a class="tab" role="tab" href="#race" data-view="race">Race</a>
-      <a class="tab" role="tab" href="#hunt" data-view="hunt">Shadow hunt</a>
+      <a class="tab" role="tab" href="#hunt" data-view="hunt">Shade lab</a>
       <a class="tab" role="tab" href="#about" data-view="about">How it works</a>
     </nav>
     <a class="topbar__link" href="https://github.com/abdz1n/OUT-OF-BOUNDS">Source on GitHub</a>
   </header>
 
   <main>
-    <section class="view" id="view-lab" role="tabpanel" aria-label="Search lab">
+    <section class="view" id="view-play" role="tabpanel" aria-label="Lantern Run">
+      <p class="view__hint">Collect every ember, then escape through the door. Arrows or WASD move, Space waits, 1 2 3 use power-ups. Each level's shades think with a stronger AI.</p>
+      <div class="split" id="lantern-run"></div>
+    </section>
+
+    <section class="view" id="view-path" role="tabpanel" aria-label="Pathfinder" hidden>
+      <p class="view__hint">Trace the cheapest path to the door, then see how BFS, DFS, UCS, greedy and A* did on the same map.</p>
+      <div class="split" id="pathfinder"></div>
+    </section>
+
+    <section class="view" id="view-lab" role="tabpanel" aria-label="Search lab" hidden>
       <p class="view__hint">Paint walls or water on the board, drag the lantern or the door, and watch each algorithm choose the next cell to open.</p>
       <div class="split" id="search-lab"></div>
     </section>
@@ -41,8 +54,8 @@
       <div class="race" id="search-race"></div>
     </section>
 
-    <section class="view" id="view-hunt" role="tabpanel" aria-label="Shadow hunt" hidden>
-      <p class="view__hint">Collect all six embers before a shade catches you. Arrows or WASD move, Space waits, or click next to the lantern.</p>
+    <section class="view" id="view-hunt" role="tabpanel" aria-label="Shade lab" hidden>
+      <p class="view__hint">The sandbox behind Lantern Run: pick the shades' brain and look-ahead, and watch their game tree after every move.</p>
       <div class="split" id="hunt-game"></div>
     </section>
 
